@@ -45,7 +45,8 @@
 
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
-html, body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100%; }
+html { margin: 0; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100vh; }
 body {
   font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.7;
   background-image:
@@ -68,6 +69,31 @@ body {
   border: 1px solid var(--side); border-radius: 999px; font-size: .85rem;
 }
 .skip:focus { left: .8rem; }
+
+/* ---------- edge ornaments (wide screens) ---------- */
+.edge { position: fixed; top: 0; bottom: 0; width: 220px; z-index: 0; pointer-events: none; overflow: hidden; }
+.edge.left { left: 0; }
+.edge.right { right: 0; }
+.edge::before {
+  content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
+  opacity: .55;
+}
+.edge.left::before { right: 0; }
+.edge.right::before { left: 0; }
+.edge .sprig { position: absolute; opacity: .5; }
+.edge .sprig svg { display: block; width: 100%; height: auto; }
+.edge.left .sprig-top { top: 5%; right: 12%; width: 150px; transform: rotate(-12deg); }
+.edge.left .sprig-mid { top: 42%; left: 4%; width: 120px; transform: rotate(18deg); opacity: .35; }
+.edge.left .sprig-bot { bottom: 6%; right: 6%; width: 140px; transform: rotate(8deg); opacity: .4; }
+.edge.right .sprig-top { top: 8%; left: 10%; width: 145px; transform: rotate(14deg); }
+.edge.right .sprig-mid { top: 46%; right: 2%; width: 115px; transform: rotate(-16deg); opacity: .35; }
+.edge.right .sprig-bot { bottom: 7%; left: 4%; width: 135px; transform: rotate(-8deg); opacity: .4; }
+@media (max-width: 1560px) { .edge { display: none; } }
+:root[data-theme="dark"] .edge .sprig { opacity: .28; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .edge .sprig { opacity: .28; }
+}
 
 /* ---------- page frame ---------- */
 .shell { max-width: 1120px; margin: 0 auto; padding: 1.6rem 1.5rem 3.5rem; position: relative; z-index: 1; }
@@ -370,6 +396,79 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
 </head>
 <body>
 <a class="skip" href="#view">Przejdź do treści</a>
+
+<div class="edge left" aria-hidden="true">
+  <span class="sprig sprig-top">
+    <svg viewBox="0 0 150 240" xmlns="http://www.w3.org/2000/svg">
+      <path d="M75 236 C72 190 80 150 70 108 C62 72 72 40 66 4" fill="none" stroke="#E5BCA9" stroke-width="2" stroke-linecap="round"/>
+      <path d="M70 200 C50 196 38 180 38 164 C56 166 66 178 70 200Z" fill="#C87D87"/>
+      <path d="M72 166 C92 162 104 146 104 130 C86 132 76 144 72 166Z" fill="#F0C4CB"/>
+      <path d="M68 132 C48 128 36 112 36 96 C54 98 64 110 68 132Z" fill="#F0C4CB"/>
+      <path d="M71 100 C91 96 103 80 103 64 C85 66 75 78 71 100Z" fill="#C87D87"/>
+      <path d="M68 66 C52 62 42 50 42 38 C56 40 64 48 68 66Z" fill="#F0C4CB"/>
+      <circle cx="66" cy="8" r="5" fill="#C87D87"/>
+    </svg>
+  </span>
+  <span class="sprig sprig-mid">
+    <svg viewBox="0 0 130 150" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="65" cy="52" r="10" fill="#C87D87"/>
+      <ellipse cx="65" cy="30" rx="12" ry="18" fill="#F0C4CB"/>
+      <ellipse cx="65" cy="74" rx="12" ry="18" fill="#F0C4CB"/>
+      <ellipse cx="43" cy="52" rx="18" ry="12" fill="#F0C4CB"/>
+      <ellipse cx="87" cy="52" rx="18" ry="12" fill="#F0C4CB"/>
+      <ellipse cx="49" cy="36" rx="13" ry="15" transform="rotate(-45 49 36)" fill="#C87D87" opacity=".75"/>
+      <ellipse cx="81" cy="36" rx="13" ry="15" transform="rotate(45 81 36)" fill="#C87D87" opacity=".75"/>
+      <ellipse cx="49" cy="68" rx="13" ry="15" transform="rotate(45 49 68)" fill="#C87D87" opacity=".75"/>
+      <ellipse cx="81" cy="68" rx="13" ry="15" transform="rotate(-45 81 68)" fill="#C87D87" opacity=".75"/>
+      <path d="M65 92 C64 112 66 130 62 148" fill="none" stroke="#6B7556" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    </svg>
+  </span>
+  <span class="sprig sprig-bot">
+    <svg viewBox="0 0 140 170" xmlns="http://www.w3.org/2000/svg">
+      <path d="M100 166 C96 128 108 96 96 62 C86 34 96 16 90 2" fill="none" stroke="#E5BCA9" stroke-width="2" stroke-linecap="round"/>
+      <path d="M96 132 C74 130 60 114 58 96 C78 100 90 112 96 132Z" fill="#F0C4CB"/>
+      <path d="M100 100 C120 96 132 82 132 66 C114 68 104 80 100 100Z" fill="#C87D87"/>
+      <path d="M94 70 C74 66 62 50 60 34 C78 38 88 50 94 70Z" fill="#C87D87" opacity=".8"/>
+      <path d="M92 40 C106 38 116 28 118 16 C104 18 96 26 92 40Z" fill="#F0C4CB"/>
+    </svg>
+  </span>
+</div>
+<div class="edge right" aria-hidden="true">
+  <span class="sprig sprig-top">
+    <svg viewBox="0 0 150 240" xmlns="http://www.w3.org/2000/svg">
+      <path d="M75 236 C78 190 70 150 80 108 C88 72 78 40 84 4" fill="none" stroke="#E5BCA9" stroke-width="2" stroke-linecap="round"/>
+      <path d="M80 200 C100 196 112 180 112 164 C94 166 84 178 80 200Z" fill="#C87D87"/>
+      <path d="M78 166 C58 162 46 146 46 130 C64 132 74 144 78 166Z" fill="#F0C4CB"/>
+      <path d="M82 132 C102 128 114 112 114 96 C96 98 86 110 82 132Z" fill="#F0C4CB"/>
+      <path d="M79 100 C59 96 47 80 47 64 C65 66 75 78 79 100Z" fill="#C87D87"/>
+      <path d="M82 66 C98 62 108 50 108 38 C94 40 86 48 82 66Z" fill="#F0C4CB"/>
+      <circle cx="84" cy="8" r="5" fill="#C87D87"/>
+    </svg>
+  </span>
+  <span class="sprig sprig-mid">
+    <svg viewBox="0 0 130 150" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="65" cy="52" r="10" fill="#C87D87"/>
+      <ellipse cx="65" cy="30" rx="12" ry="18" fill="#F0C4CB"/>
+      <ellipse cx="65" cy="74" rx="12" ry="18" fill="#F0C4CB"/>
+      <ellipse cx="43" cy="52" rx="18" ry="12" fill="#F0C4CB"/>
+      <ellipse cx="87" cy="52" rx="18" ry="12" fill="#F0C4CB"/>
+      <ellipse cx="49" cy="36" rx="13" ry="15" transform="rotate(-45 49 36)" fill="#C87D87" opacity=".75"/>
+      <ellipse cx="81" cy="36" rx="13" ry="15" transform="rotate(45 81 36)" fill="#C87D87" opacity=".75"/>
+      <ellipse cx="49" cy="68" rx="13" ry="15" transform="rotate(45 49 68)" fill="#C87D87" opacity=".75"/>
+      <ellipse cx="81" cy="68" rx="13" ry="15" transform="rotate(-45 81 68)" fill="#C87D87" opacity=".75"/>
+      <path d="M65 92 C66 112 64 130 68 148" fill="none" stroke="#6B7556" stroke-width="2" stroke-linecap="round" opacity=".6"/>
+    </svg>
+  </span>
+  <span class="sprig sprig-bot">
+    <svg viewBox="0 0 140 170" xmlns="http://www.w3.org/2000/svg">
+      <path d="M40 166 C44 128 32 96 44 62 C54 34 44 16 50 2" fill="none" stroke="#E5BCA9" stroke-width="2" stroke-linecap="round"/>
+      <path d="M44 132 C66 130 80 114 82 96 C62 100 50 112 44 132Z" fill="#F0C4CB"/>
+      <path d="M40 100 C20 96 8 82 8 66 C26 68 36 80 40 100Z" fill="#C87D87"/>
+      <path d="M46 70 C66 66 78 50 80 34 C62 38 52 50 46 70Z" fill="#C87D87" opacity=".8"/>
+      <path d="M48 40 C34 38 24 28 22 16 C36 18 44 26 48 40Z" fill="#F0C4CB"/>
+    </svg>
+  </span>
+</div>
 
 <div class="shell">
   <header class="masthead">
