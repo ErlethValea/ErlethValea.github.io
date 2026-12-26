@@ -4,229 +4,415 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Blooming Garden</title>
+<meta name="description" content="Delikatna, minimalistyczna przestrzeń z dziennikiem, pytaniami do inspiracji i tablicą wizji na nowy rok. Wpisy i pliki zostają w Twojej przeglądarce.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85' fill='%23C87D87'>✿</text></svg>">
-<meta name="claude:search" content="Delikatna, minimalistyczna przestrzeń z blogiem, pytaniami do inspiracji i tablicą wizji na nowy rok z plikami i notatkami. Zapisywane w przeglądarce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #FBEAD6; --side: #C87D87; --paper: #ffffff; --ink: #3d3033;
+  --bg: #FBEAD6; --side: #C87D87; --paper: #FFFDF9; --ink: #3d3033;
   --muted: #6B7556; --accent: #F0C4CB; --line: #E5BCA9;
+  --shade: rgba(120, 80, 90, .08);
+  --surface: rgba(255, 253, 249, .88);
+  --surface-strong: rgba(255, 253, 249, .92);
+  --prompt-bg: rgba(255, 253, 249, .38);
+  --hover-soft: rgba(255, 255, 255, .55);
+  --file-hover: rgba(240, 196, 203, .30);
+  --serif: "Cormorant Garamond", "Times New Roman", Times, serif;
+  --sans: "Jost", "Segoe UI", system-ui, -apple-system, sans-serif;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #232d2b; --side: #1d2624; --paper: #2d3936; --ink: #E0E4E7;
-    --muted: #9BBCAC; --accent: #CB96BA; --line: #435752; color-scheme: dark;
+    --bg: #232d2b; --side: #CB96BA; --paper: #2d3936; --ink: #E0E4E7;
+    --muted: #9BBCAC; --accent: #CB96BA; --line: #435752; --shade: rgba(0,0,0,.25);
+    --surface: rgba(45, 57, 54, .72);
+    --surface-strong: rgba(45, 57, 54, .82);
+    --prompt-bg: rgba(45, 57, 54, .42);
+    --hover-soft: rgba(203, 150, 186, .16);
+    --file-hover: rgba(203, 150, 186, .2);
+    color-scheme: dark;
   }
 }
 :root[data-theme="dark"] {
-  --bg: #232d2b; --side: #1d2624; --paper: #2d3936; --ink: #E0E4E7;
-  --muted: #9BBCAC; --accent: #CB96BA; --line: #435752; color-scheme: dark;
+  --bg: #232d2b; --side: #CB96BA; --paper: #2d3936; --ink: #E0E4E7;
+  --muted: #9BBCAC; --accent: #CB96BA; --line: #435752; --shade: rgba(0,0,0,.25);
+  --surface: rgba(45, 57, 54, .72);
+  --surface-strong: rgba(45, 57, 54, .82);
+  --prompt-bg: rgba(45, 57, 54, .42);
+  --hover-soft: rgba(203, 150, 186, .16);
+  --file-hover: rgba(203, 150, 186, .2);
+  color-scheme: dark;
 }
+
 * { box-sizing: border-box; }
-:focus-visible { outline: 2px solid var(--side); outline-offset: 2px; }
-:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
-html, body { margin: 0; background: var(--bg); color: var(--ink); height: 100%; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; background: var(--bg); color: var(--ink); min-height: 100%; }
 body {
-  font-family: "Times New Roman", Times, serif; font-weight: 400; line-height: 1.65;
-  background-image: radial-gradient(circle at 20% 10%, rgba(240, 196, 203, 0.25), transparent 45%),
-                    radial-gradient(circle at 85% 80%, rgba(200, 125, 135, 0.14), transparent 50%);
+  font-family: var(--sans); font-weight: 300; font-size: 16px; line-height: 1.7;
+  background-image:
+    radial-gradient(circle at 18% 8%, rgba(240, 196, 203, .30), transparent 42%),
+    radial-gradient(circle at 88% 82%, rgba(200, 125, 135, .16), transparent 52%),
+    radial-gradient(circle at 50% 50%, rgba(255, 255, 255, .35), transparent 70%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
 }
-.content-wrap { flex: 1; min-width: 0; padding: 1.5rem 2rem 4rem; }
+:root[data-theme="dark"] body { background-image: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body { background-image: none; }
+}
+:focus-visible { outline: 2px solid var(--side); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--accent); color: var(--ink); }
+
+.skip {
+  position: absolute; left: -999px; top: .5rem; z-index: 50;
+  background: var(--paper); color: var(--ink); padding: .5rem .9rem;
+  border: 1px solid var(--side); border-radius: 999px; font-size: .85rem;
+}
+.skip:focus { left: .8rem; }
+
+.app { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+/* ---------- sidebars ---------- */
+aside {
+  width: 236px; flex-shrink: 0; padding: 1.8rem 1.1rem 2rem;
+  position: sticky; top: 0; height: 100vh; overflow-y: auto;
+  background: linear-gradient(180deg, rgba(200, 125, 135, .22), rgba(240, 196, 203, .16));
+  backdrop-filter: blur(10px);
+  border-right: 1px solid rgba(200, 125, 135, .22);
+  scrollbar-width: thin;
+}
+:root[data-theme="dark"] aside { background: linear-gradient(180deg, rgba(203, 150, 186, .14), rgba(45, 57, 54, .5)); border-color: rgba(203, 150, 186, .2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) aside { background: linear-gradient(180deg, rgba(203, 150, 186, .14), rgba(45, 57, 54, .5)); border-color: rgba(203, 150, 186, .2); }
+}
+aside.right-side {
+  border-right: none; border-left: 1px solid rgba(200, 125, 135, .22);
+  display: flex; flex-direction: column; gap: 1rem;
+}
+:root[data-theme="dark"] aside.right-side { border-left-color: rgba(203, 150, 186, .2); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) aside.right-side { border-left-color: rgba(203, 150, 186, .2); }
+}
+.brand {
+  font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.15;
+  margin: 0 0 1.6rem .35rem; color: var(--ink); letter-spacing: .01em;
+}
+.brand small { display: block; font-family: var(--sans); font-style: normal; font-size: .62rem;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: .25rem; }
+.label {
+  font-size: .63rem; letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); margin: 1.5rem 0 .55rem .35rem;
+}
+.tab {
+  display: flex; align-items: center; gap: .55rem; width: 100%; text-align: left;
+  font-family: var(--sans); font-size: .9rem; font-weight: 400; color: var(--ink);
+  background: transparent; border: 1px solid transparent; border-radius: 12px;
+  padding: .55rem .7rem; margin-bottom: 2px; cursor: pointer;
+  transition: background .22s ease, border-color .22s ease, transform .15s ease;
+}
+.tab:hover { background: var(--hover-soft); border-color: rgba(200, 125, 135, .3); }
+.tab:active { transform: scale(.985); }
+.tab.on {
+  background: var(--paper); border-color: var(--line);
+  box-shadow: 0 2px 10px var(--shade);
+}
+.tab .dot {
+  width: 6px; height: 6px; border-radius: 50%; background: var(--side);
+  opacity: 0; transition: opacity .2s ease; flex-shrink: 0;
+}
+.tab.on .dot { opacity: 1; }
+.tab.sub { font-size: .82rem; color: var(--muted); padding-left: .7rem; }
+.tab.sub:hover { color: var(--ink); }
+
+/* ---------- content ---------- */
+.content-wrap { flex: 1; min-width: 0; padding: 1.8rem 2.2rem 4.5rem; }
+main { max-width: 780px; margin: 0 auto; }
+
 .banner {
-  width: 100%; max-width: 780px; height: 230px; margin: 0 auto 2rem;
-  background: url("banner.jpg?v=2") center/cover no-repeat;
+  width: 100%; max-width: 780px; height: 240px; margin: 0 auto 2.4rem;
+  background: url("banner.jpg") center/cover no-repeat;
   display: flex; align-items: center; justify-content: center;
-  border: 1px solid var(--line); border-radius: 18px; padding: 1rem; text-align: center;
-  box-shadow: 0 4px 12px rgba(200,125,135,.10), 0 12px 28px rgba(120,80,90,.08);
-  backdrop-filter: blur(8px);
-  animation: card-in .45s ease both;
+  border: 1px solid var(--line); border-radius: 22px; padding: 1rem 1.5rem; text-align: center;
+  box-shadow: 0 2px 8px rgba(200,125,135,.10), 0 14px 34px rgba(120,80,90,.10);
+  animation: card-in .5s ease both;
+  position: relative; overflow: hidden;
+}
+.banner::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(251, 234, 214, .28), rgba(251, 234, 214, .62));
+}
+:root[data-theme="dark"] .banner::after { background: rgba(35, 45, 43, .62); }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .banner::after { background: rgba(35, 45, 43, .62); }
+  :root:not([data-theme="light"]) .banner h1 { color: #E0E4E7; text-shadow: 0 1px 18px rgba(35, 45, 43, .9); }
 }
 .banner h1 {
-  font-family: "Times New Roman", Times, serif; font-style: italic; font-weight: 400;
-  font-size: clamp(1.8rem, 4vw, 2.7rem); color: #3d3033; margin: 0;
-  text-shadow: 0 1px 10px rgba(251, 234, 214, 0.95);
+  position: relative; z-index: 1;
+  font-family: var(--serif); font-style: italic; font-weight: 500;
+  font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.1; color: #3d3033; margin: 0;
+  text-shadow: 0 1px 18px rgba(255, 253, 249, .95);
 }
-.app { display: flex; min-height: 100vh; }
-aside {
-  width: 230px; flex-shrink: 0;
-  background: linear-gradient(180deg, rgba(200, 125, 135, 0.22) 0%, rgba(240, 196, 203, 0.18) 100%);
-  backdrop-filter: blur(8px); padding: 1.6rem 1.1rem;
-  border-right: 1px solid rgba(200, 125, 135, 0.25); position: sticky; top: 0; height: 100vh; overflow-y: auto;
+
+.mhead { margin-bottom: 1.6rem; padding-bottom: .8rem; border-bottom: 1px dashed rgba(200, 125, 135, .38); }
+h2 {
+  font-family: var(--serif); font-weight: 500; font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.1; margin: 0; color: var(--ink); letter-spacing: .005em;
 }
-.brand { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 1.2rem; margin: 0 0 1.5rem .4rem; }
-.label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 .5rem .4rem; }
-.tab {
-  display: block; width: 100%; text-align: left; font: inherit; font-size: .92rem; color: var(--ink);
-  background: var(--accent); border: 1px solid var(--side); border-radius: 10px; padding: .45rem .6rem; cursor: pointer; margin-bottom: 4px;
+.sub { font-size: .86rem; color: var(--muted); margin: .35rem 0 0; font-style: italic; }
+
+.prompt {
+  text-align: center; padding: 1.5rem 1.25rem; margin-bottom: 2.2rem;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: var(--prompt-bg);
+  border-radius: 4px;
 }
-.tab:hover { background: var(--line); }
-.tab.on { background: var(--paper); box-shadow: 0 2px 8px rgba(120,80,90,.06); }
-aside.right-side {
-  border-right: none; border-left: 1px solid rgba(200, 125, 135, 0.25);
+.prompt p {
+  font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.4;
+  margin: 0 0 .9rem; color: var(--ink);
 }
+button.pill {
+  font-family: var(--sans); font-size: .8rem; font-weight: 400; letter-spacing: .02em;
+  color: var(--ink); background: var(--accent); border: 1px solid var(--side);
+  border-radius: 999px; padding: .4rem 1.05rem; cursor: pointer;
+  transition: box-shadow .28s ease, transform .15s ease, background .2s ease;
+}
+button.pill:hover { box-shadow: 0 4px 14px rgba(200, 125, 135, .35); }
+button.pill:active { transform: scale(.96); box-shadow: 0 0 18px rgba(200, 125, 135, .65); }
+
+.box {
+  background: var(--surface); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 20px; padding: 1.35rem;
+  box-shadow: 0 2px 8px rgba(200,125,135,.06), 0 12px 30px rgba(120,80,90,.06);
+  margin-bottom: 2.2rem; animation: card-in .45s ease both;
+}
+input.line, textarea {
+  width: 100%; font-family: var(--sans); color: var(--ink); background: transparent;
+  border: none; outline: none; resize: vertical;
+}
+input.line {
+  font-family: var(--serif); font-size: 1.35rem; padding-bottom: .5rem;
+  border-bottom: 1px solid var(--line); margin-bottom: .75rem;
+}
+input.line::placeholder { color: var(--muted); opacity: .75; }
+input.line:focus { border-bottom-color: var(--side); }
+textarea { min-height: 110px; font-size: .98rem; line-height: 1.7; }
+textarea::placeholder { color: var(--muted); opacity: .7; }
+
+.row { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-top: .7rem; flex-wrap: wrap; }
+.row .file { margin-right: auto; font-family: var(--sans); font-size: .8rem; max-width: 100%; color: var(--muted); }
+.file-wrap { display: flex; align-items: center; gap: .6rem; margin-right: auto; flex-wrap: wrap; }
+.file-btn {
+  font-family: var(--sans); font-size: .78rem; font-weight: 400; letter-spacing: .02em;
+  color: var(--ink); background: transparent; border: 1px dashed var(--line);
+  border-radius: 999px; padding: .34rem .85rem; cursor: pointer;
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.file-btn:hover { border-color: var(--side); background: var(--file-hover); }
+.file-btn:active { transform: scale(.97); }
+.file-name { font-size: .78rem; color: var(--muted); font-family: var(--sans); overflow: hidden; text-overflow: ellipsis; max-width: 210px; white-space: nowrap; }
+input.native-file { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; }
+
+.card {
+  background: var(--surface-strong); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 18px; padding: 1.35rem 1.45rem; margin-bottom: 1rem;
+  box-shadow: 0 2px 8px rgba(200,125,135,.07), 0 10px 24px rgba(120,80,90,.05);
+  transition: transform .26s ease, box-shadow .26s ease;
+  animation: card-in .45s ease both;
+}
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(200,125,135,.14), 0 18px 36px rgba(120,80,90,.09);
+}
+@keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+.post-head { display: flex; align-items: center; gap: .7rem; margin-bottom: .85rem; }
+.avatar {
+  width: 34px; height: 34px; border-radius: 50%; flex-shrink: 0;
+  background: var(--accent); color: var(--ink);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--serif); font-style: italic; font-size: 1.05rem;
+}
+.post-author { font-family: var(--sans); font-size: .82rem; font-weight: 400; line-height: 1.3; }
+.meta { font-family: var(--sans); font-size: .68rem; color: var(--muted); letter-spacing: .09em; text-transform: uppercase; }
+.card h3 {
+  font-family: var(--serif); font-weight: 500; font-size: 1.45rem; line-height: 1.2;
+  margin: 0 0 .4rem; letter-spacing: .005em;
+}
+.card p { margin: 0; white-space: pre-wrap; font-size: .96rem; line-height: 1.75; }
+.card-actions {
+  display: flex; justify-content: flex-end; gap: .5rem; margin-top: 1rem; padding-top: .75rem;
+  border-top: 1px dashed var(--line);
+}
+
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.1rem; align-items: start; }
+.board .card { margin-bottom: 0; }
+
+.empty {
+  text-align: center; color: var(--muted); font-family: var(--serif); font-style: italic;
+  font-size: 1.25rem; padding: 2.2rem 1rem;
+}
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: .7rem; margin: .9rem 0; }
+.thumb {
+  aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: #fff;
+  padding: 7px 7px 16px; border: 1px solid var(--line);
+  box-shadow: 0 4px 12px rgba(120,80,90,.10);
+  transition: transform .26s ease, box-shadow .26s ease;
+  transform: rotate(-1.3deg);
+}
+.thumb:nth-child(even) { transform: rotate(1.3deg); }
+.thumb:hover { transform: rotate(0deg) scale(1.04); box-shadow: 0 8px 22px rgba(120,80,90,.16); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 4px; }
+
+.status { min-height: 1.3rem; font-family: var(--sans); font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+
+footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margin-top: 3.2rem; text-align: center; letter-spacing: .02em; }
+
+/* ---------- side boxes ---------- */
 .side-box {
-  background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(8px);
-  border: 1px solid var(--line); border-radius: 14px;
-  padding: 1rem; margin-bottom: 1rem; font-size: .88rem; text-align: center;
-  box-shadow: 0 2px 8px rgba(200,125,135,.08), 0 8px 20px rgba(120,80,90,.05);
-  transition: transform .25s ease, box-shadow .25s ease;
+  background: var(--surface); backdrop-filter: blur(10px);
+  border: 1px solid var(--line); border-radius: 16px;
+  padding: 1.05rem; margin-bottom: 0; font-size: .86rem; text-align: center;
+  box-shadow: 0 2px 8px rgba(200,125,135,.08), 0 10px 22px rgba(120,80,90,.05);
+  transition: transform .26s ease, box-shadow .26s ease;
   animation: card-in .45s ease both;
 }
 .side-box:hover {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(200,125,135,.14), 0 14px 30px rgba(120,80,90,.08);
+  box-shadow: 0 6px 16px rgba(200,125,135,.14), 0 16px 32px rgba(120,80,90,.09);
 }
-.side-box h3 { font-size: 1rem; font-weight: 500; margin: 0 0 .5rem; color: var(--side); }
-.plant-stage { font-size: 2.1rem; margin: .2rem 0; }
-.peony-svg { width: 100%; max-width: 170px; height: auto; display: block; margin: 0 auto; }
-.petal-outer { transform-origin: 100px 135px; animation: unfold-outer 7s ease-in-out infinite; }
-.petal-mid { transform-origin: 100px 135px; animation: unfold-mid 7s ease-in-out infinite; }
-.petal-inner { transform-origin: 100px 135px; animation: unfold-inner 7s ease-in-out infinite; }
-@keyframes unfold-outer {
-  0%, 15% { transform: scale(0.72) rotate(0deg); }
-  55%, 75% { transform: scale(1.06) rotate(var(--r, 0deg)); }
-  100% { transform: scale(0.72) rotate(0deg); }
+.side-box h3 {
+  font-family: var(--serif); font-weight: 500; font-size: 1.15rem; margin: 0 0 .55rem;
+  color: var(--side); letter-spacing: .01em;
 }
-@keyframes unfold-mid {
-  0%, 20% { transform: scale(0.65) rotate(0deg); }
-  58%, 75% { transform: scale(1) rotate(var(--r, 0deg)); }
-  100% { transform: scale(0.65) rotate(0deg); }
+.side-box p { margin: 0; }
+.side-box .hint { font-family: var(--sans); font-size: .78rem; color: var(--muted); line-height: 1.55; }
+.side-box .gif-box { padding: .45rem; }
+.side-box .gif-box img { width: 100%; height: auto; max-height: 260px; object-fit: contain; border-radius: 12px; display: block; }
+.count-num {
+  font-family: var(--serif); font-size: 2.3rem; line-height: 1; color: var(--side);
+  margin: .15rem 0 .3rem;
 }
-@keyframes unfold-inner {
-  0%, 25% { transform: scale(0.55) rotate(0deg); }
-  62%, 75% { transform: scale(0.95) rotate(var(--r, 0deg)); }
-  100% { transform: scale(0.55) rotate(0deg); }
+.jar-in {
+  width: 100%; font-family: var(--sans); font-size: .85rem; background: transparent;
+  border: none; border-bottom: 1px solid var(--line); padding: .3rem 0; margin-bottom: .7rem;
+  outline: none; color: var(--ink); text-align: center;
 }
-.count-num { font-size: 1.8rem; color: var(--side); margin: .2rem 0; }
-.jar-in { width: 100%; font: inherit; font-size: .85rem; background: transparent; border: none; border-bottom: 1px solid var(--line); padding: .25rem 0; margin-bottom: .6rem; outline: none; color: var(--ink); }
-.jar-out { font-style: italic; font-size: .85rem; color: var(--muted); min-height: 1.8rem; margin-top: .5rem; }
-main { max-width: 780px; margin: 0 auto; padding: 0; }
-h2 { font-family: "Times New Roman", Times, serif; font-weight: 400; font-size: 2rem; margin: 0; color: var(--ink); letter-spacing: .01em; }
-.mhead { margin-bottom: 1.4rem; padding-bottom: .5rem; border-bottom: 1px dashed rgba(200, 125, 135, 0.35); }
-.prompt { text-align: center; padding: 1.1rem 1rem; margin-bottom: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-.prompt p { font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 1.25rem; margin: 0 0 .6rem; }
-button.pill {
-  font: inherit; font-size: .83rem; color: var(--ink); background: var(--accent); border: 1px solid var(--side);
-  border-radius: 999px; padding: .32rem .95rem; cursor: pointer;
-  transition: box-shadow .28s ease, transform .15s ease;
+.jar-in::placeholder { color: var(--muted); opacity: .7; }
+.jar-in:focus { border-bottom-color: var(--side); }
+.jar-out { font-family: var(--serif); font-style: italic; font-size: .92rem; color: var(--muted); min-height: 1.9rem; margin-top: .6rem; }
+.jar-out.new { animation: card-in .35s ease both; }
+
+/* ---------- fixed bits ---------- */
+#theme-btn {
+  position: fixed; top: .85rem; right: .85rem; z-index: 20;
+  width: 36px; height: 36px; padding: 0; border-radius: 50%;
+  background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+  cursor: pointer; font-size: .95rem; opacity: .78;
+  box-shadow: 0 2px 10px rgba(120,80,90,.14);
+  transition: opacity .2s ease, transform .2s ease;
 }
-button.pill:hover { box-shadow: 0 4px 14px rgba(200, 125, 135, 0.35); }
-button.pill:active { transform: scale(0.96); box-shadow: 0 0 18px rgba(200, 125, 135, 0.65); }
+#theme-btn:hover { opacity: 1; transform: rotate(12deg); }
+
 .bloom-pop {
-  position: fixed; pointer-events: none; z-index: 999; font-size: 14px; color: #C87D87;
+  position: fixed; pointer-events: none; z-index: 999; font-size: 15px; color: var(--side);
   animation: pop-up .65s ease-out forwards;
 }
 @keyframes pop-up {
-  0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
-  100% { opacity: 0; transform: translate(-50%, -26px) scale(1.2); }
+  0% { opacity: 1; transform: translate(-50%, 0) scale(.7); }
+  100% { opacity: 0; transform: translate(-50%, -28px) scale(1.25); }
 }
-.box {
-  background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px);
-  border-radius: 18px; padding: 1.2rem; border: 1px solid var(--line);
-  box-shadow: 0 4px 12px rgba(200,125,135,.08), 0 10px 26px rgba(120,80,90,.06);
-  margin-bottom: 2rem; animation: card-in .45s ease both;
+
+.bg-petal {
+  position: fixed; top: -20px; width: 9px; height: 13px;
+  background: var(--accent); border-radius: 70% 30% 70% 30%;
+  opacity: .32; pointer-events: none; z-index: 0;
+  animation: fall linear infinite;
 }
-input.line, textarea {
-  width: 100%; font: inherit; color: var(--ink); background: transparent; border: none; outline: none; resize: vertical;
-}
-input.line { font-family: "Times New Roman", Times, serif; font-size: 1.3rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); margin-bottom: .7rem; }
-textarea { min-height: 100px; font-size: 1rem; }
-.row { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
-.row .file { margin-right: auto; font: inherit; font-size: .83rem; max-width: 100%; color: var(--ink); }
-.card {
-  background: rgba(255, 255, 255, 0.88); backdrop-filter: blur(8px);
-  border-radius: 16px; padding: 1.25rem 1.35rem; margin-bottom: 1rem;
-  box-shadow: 0 2px 8px rgba(200,125,135,.08), 0 8px 22px rgba(120,80,90,.05);
-  border: 1px solid var(--line);
-  transition: transform .25s ease, box-shadow .25s ease;
-  animation: card-in .45s ease both;
-}
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(200,125,135,.14), 0 14px 30px rgba(120,80,90,.08);
-}
-@keyframes card-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-.post-head { display: flex; align-items: center; gap: .65rem; margin-bottom: .75rem; }
-.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: "Times New Roman", Times, serif; font-style: italic; font-size: 1rem; flex-shrink: 0; }
-.post-author { font-size: .85rem; font-weight: 400; line-height: 1.2; }
-.meta { font-size: .73rem; color: var(--muted); letter-spacing: .04em; }
-.card-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line); }
-.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
-.board .card { margin-bottom: 0; }
-.card h3 { font-family: "Times New Roman", Times, serif; font-weight: 500; font-size: 1.25rem; margin: 0 0 .35rem; }
-.card p { margin: 0; white-space: pre-wrap; }
-.empty { text-align: center; color: var(--muted); font-style: italic; font-family: "Times New Roman", Times, serif; font-size: 1.1rem; padding: 2rem 0; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: .8rem 0; }
-.thumb { aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #fff; padding: 6px 6px 14px; border: 1px solid var(--line); box-shadow: 0 3px 10px rgba(120,80,90,.08); transition: transform .25s ease; transform: rotate(-1.2deg); }
-.thumb:nth-child(even) { transform: rotate(1.2deg); }
-.thumb:hover { transform: rotate(0deg) scale(1.03); }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; }
-.bg-petal { position: fixed; top: -20px; width: 10px; height: 14px; background: var(--accent); border-radius: 70% 30% 70% 30%; opacity: .35; pointer-events: none; z-index: 0; animation: fall linear infinite; }
 @keyframes fall {
   0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
-  10% { opacity: .35; }
-  90% { opacity: .35; }
+  10%, 90% { opacity: .32; }
   100% { transform: translateY(105vh) rotate(260deg); opacity: 0; }
 }
-#theme-btn {
-  position: fixed; top: .8rem; right: .8rem; z-index: 20;
-  width: 34px; height: 34px; padding: 0; border-radius: 50%;
-  background: var(--paper); border: 1px solid var(--line); color: var(--ink);
-  cursor: pointer; font-size: .95rem; opacity: .75;
-  box-shadow: 0 2px 8px rgba(120,80,90,.12);
-}
-#theme-btn:hover { opacity: 1; }
-.app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
-.status { min-height: 1.2rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
-footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: center; }
+
+/* ---------- responsive ---------- */
 @media (max-width: 1024px) {
   .app { flex-wrap: wrap; }
   aside.right-side {
-    width: 100%; height: auto; position: static; border-left: none; border-top: 1px solid var(--line);
+    width: 100%; height: auto; position: static; border-left: none;
+    border-top: 1px solid var(--line);
     display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+    padding: 1.2rem 1.4rem;
   }
-  aside.right-side .side-box { margin-bottom: 0; }
 }
 @media (max-width: 720px) {
-  .banner { height: 135px; margin-bottom: 1.5rem; }
-  .content-wrap { padding: 1.2rem 1.2rem 3rem; }
+  .banner { height: 150px; margin-bottom: 1.6rem; border-radius: 18px; }
+  .content-wrap { padding: 1.2rem 1.15rem 3.2rem; }
   .app { flex-direction: column; }
-  aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--line); padding: 1rem; }
-  .brand { margin-bottom: .5rem; }
+  aside {
+    width: 100%; height: auto; position: static; border-right: none;
+    border-bottom: 1px solid var(--line); padding: .9rem 1.1rem 1rem;
+  }
+  aside > .brand { padding-right: 3rem; }
+  .brand { margin-bottom: .55rem; font-size: 1.3rem; }
   .label { display: none; }
-  .navrow { display: flex; flex-wrap: wrap; gap: .3rem; }
-  .navrow .tab { display: inline-block; width: auto; }
-  main { padding: 0; }
+  .navrow { display: flex; flex-wrap: wrap; gap: .35rem; }
+  .navrow + .navrow { margin-top: .55rem; }
+  .navrow .tab { width: auto; padding: .45rem .8rem; }
+  #theme-btn { top: .6rem; right: .7rem; }
+  .side-box .gif-box img { max-height: 200px; object-fit: contain; }
+  aside.right-side { padding: 1.1rem; }
+  .prompt p { font-size: 1.2rem; }
+  .card { padding: 1.15rem 1.15rem; }
+  .card h3 { font-size: 1.3rem; }
+  .box { padding: 1.1rem; border-radius: 16px; }
+}
+@media (max-width: 400px) {
+  .brand { font-size: 1.2rem; }
+  .brand small { font-size: .56rem; letter-spacing: .14em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .bg-petal { display: none; }
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#view">Przejdź do treści</a>
+
 <div class="app">
-  <aside>
+  <aside id="sidebar">
+    <div class="brand">My Blooming Garden<small>ogień i pisanie</small></div>
     <div class="navrow">
-      <button class="tab" data-view="garden">Ogród</button>
-      <button class="tab" data-view="vision">Vision 2027</button>
-      <button class="tab" id="export-btn" type="button" style="margin-top:.8rem">↓ Kopia zapasowa</button>
+      <p class="label">Widoki</p>
+      <button class="tab" data-view="garden" type="button"><span class="dot"></span>Ogród</button>
+      <button class="tab" data-view="vision" type="button"><span class="dot"></span>Vision 2027</button>
+    </div>
+    <div class="navrow">
+      <p class="label">Zapis</p>
+      <button class="tab" id="export-btn" type="button">↓ Kopia zapasowa</button>
       <button class="tab" id="import-btn" type="button">↑ Wczytaj kopię</button>
       <input id="import-file" type="file" accept="application/json" hidden>
     </div>
   </aside>
+
   <button id="theme-btn" type="button" aria-label="Przełącz tryb" title="Przełącz tryb">☾</button>
+
   <div class="content-wrap">
     <header class="banner"><h1>My Blooming Garden</h1></header>
     <main id="view"></main>
   </div>
+
   <aside class="right-side">
-    <div class="side-box" style="padding:.5rem">
-      <img src="gif.gif" alt="Piwonia" style="width:100%; border-radius:10px; display:block;">
+    <div class="side-box gif-box">
+      <img src="gif.gif" alt="Piwonia" loading="lazy">
     </div>
     <div class="side-box">
       <h3>Odliczanie</h3>
       <div class="count-num" id="spring-days"></div>
-      <div style="font-size:.82rem; color:var(--muted)">dni do pierwszego dnia wiosny</div>
+      <div class="hint">dni do pierwszego dnia wiosny</div>
     </div>
     <div class="side-box">
       <h3>Słoik dobrych chwil</h3>
@@ -242,6 +428,7 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
 
 <script>
 const $ = s => document.querySelector(s);
+
 function h(tag, props = {}, ...kids) {
   const e = document.createElement(tag);
   for (const k in props) {
@@ -288,9 +475,9 @@ let view = "garden";
 
 function setStatus(msg) {
   const s = $("#status"); if (!s) return;
-  s.textContent = msg; setTimeout(() => { if (s.textContent === msg) s.textContent = ""; }, 3500);
+  s.textContent = msg;
+  setTimeout(() => { if (s.textContent === msg) s.textContent = ""; }, 3500);
 }
-
 function gardenCountText(n) {
   if (n === 1) return "1 wpis w Twoim ogrodzie";
   const m = n % 10, m100 = n % 100;
@@ -304,14 +491,14 @@ function render() {
   m.append(h("p", { id: "status", cls: "status" }));
   if (view === "garden") renderGarden(m); else renderVision(m);
   const total = garden.length + visionItems.length;
-  m.append(h("footer", {}, gardenCountText(total) + " · Wpisy i pliki zostają w tej przeglądarce"));
+  m.append(h("footer", {}, gardenCountText(total) + " · Wpisy i pliki zostają w Twojej przeglądarce"));
 }
 
 function renderGarden(m) {
   m.prepend(h("div", { cls: "mhead" }, h("h2", {}, "Ogród")));
   const promptP = h("p", {}, PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
-  const title = h("input", { cls: "line", type: "text", placeholder: "Tytuł (opcjonalnie)" });
-  const body = h("textarea", { placeholder: "Pisz, co chcesz..." });
+  const title = h("input", { cls: "line", type: "text", placeholder: "Tytuł (opcjonalnie)", "aria-label": "Tytuł wpisu" });
+  const body = h("textarea", { placeholder: "Pisz, co chcesz...", "aria-label": "Treść wpisu" });
   m.append(
     h("section", { cls: "prompt" }, promptP,
       h("button", { cls: "pill", type: "button", on: { click: () => { promptP.textContent = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; } } }, "Inny impuls")),
@@ -320,86 +507,7 @@ function renderGarden(m) {
         const text = body.value.trim(); if (!text) return;
         garden.push({ id: String(Date.now()), ts: Date.now(), title: title.value.trim(), body: text });
         if (!store("garden-v1", garden)) setStatus("Nie udało się zapisać wpisu w tej przeglądarce");
-        document.addEventListener("click", e => {
-  const btn = e.target.closest("button.pill, .tab");
-  if (!btn) return;
-  const s = document.createElement("span");
-  s.className = "bloom-pop";
-  s.textContent = "✿";
-  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
-  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 700);
-});
-
-// 8. Countdown to Spring (March 21)
-(function() {
-  const now = new Date();
-  let spring = new Date(now.getFullYear(), 2, 21);
-  if (now > spring) spring = new Date(now.getFullYear() + 1, 2, 21);
-  $("#spring-days").textContent = Math.ceil((spring - now) / 86400000);
-})();
-
-// 12. Gratitude Jar
-const jar = load("garden-jar-v1", []);
-$("#jar-add").addEventListener("click", () => {
-  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
-  jar.push(v); store("garden-jar-v1", jar);
-  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
-});
-$("#jar-pick").addEventListener("click", () => {
-  $("#jar-out").textContent = jar.length
-    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
-    : "Słoik jest jeszcze pusty.";
-});
-
-// Theme toggle
-const tBtn = $("#theme-btn");
-function applyTheme(t) {
-  if (t) document.documentElement.setAttribute("data-theme", t);
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀" : "☾";
-}
-applyTheme(load("garden-theme", ""));
-tBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  store("garden-theme", next); applyTheme(next);
-});
-
-// Falling background petals
-for (let i = 0; i < 10; i++) {
-  const p = document.createElement("span");
-  p.className = "bg-petal";
-  p.style.left = Math.random() * 100 + "vw";
-  p.style.animationDuration = (12 + Math.random() * 10) + "s";
-  p.style.animationDelay = (-Math.random() * 15) + "s";
-  document.body.appendChild(p);
-}
-
-// Backup Export / Import
-$("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, jar };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "my-blooming-garden-backup.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
-$("#import-btn").addEventListener("click", () => $("#import-file").click());
-$("#import-file").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
-    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
-    render(); setStatus("Wczytano kopię zapasową");
-  } catch { setStatus("Nieprawidłowy plik kopii"); }
-  e.target.value = "";
-});
-
-render();
+        render(); setStatus("Zapisano wpis ✓");
       } } }, "Zapisz")))
   );
   const list = h("section");
@@ -413,86 +521,7 @@ render();
       e.title ? h("h3", {}, e.title) : null,
       h("p", {}, e.body),
       h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
-        garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); document.addEventListener("click", e => {
-  const btn = e.target.closest("button.pill, .tab");
-  if (!btn) return;
-  const s = document.createElement("span");
-  s.className = "bloom-pop";
-  s.textContent = "✿";
-  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
-  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 700);
-});
-
-// 8. Countdown to Spring (March 21)
-(function() {
-  const now = new Date();
-  let spring = new Date(now.getFullYear(), 2, 21);
-  if (now > spring) spring = new Date(now.getFullYear() + 1, 2, 21);
-  $("#spring-days").textContent = Math.ceil((spring - now) / 86400000);
-})();
-
-// 12. Gratitude Jar
-const jar = load("garden-jar-v1", []);
-$("#jar-add").addEventListener("click", () => {
-  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
-  jar.push(v); store("garden-jar-v1", jar);
-  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
-});
-$("#jar-pick").addEventListener("click", () => {
-  $("#jar-out").textContent = jar.length
-    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
-    : "Słoik jest jeszcze pusty.";
-});
-
-// Theme toggle
-const tBtn = $("#theme-btn");
-function applyTheme(t) {
-  if (t) document.documentElement.setAttribute("data-theme", t);
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀" : "☾";
-}
-applyTheme(load("garden-theme", ""));
-tBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  store("garden-theme", next); applyTheme(next);
-});
-
-// Falling background petals
-for (let i = 0; i < 10; i++) {
-  const p = document.createElement("span");
-  p.className = "bg-petal";
-  p.style.left = Math.random() * 100 + "vw";
-  p.style.animationDuration = (12 + Math.random() * 10) + "s";
-  p.style.animationDelay = (-Math.random() * 15) + "s";
-  document.body.appendChild(p);
-}
-
-// Backup Export / Import
-$("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, jar };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "my-blooming-garden-backup.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
-$("#import-btn").addEventListener("click", () => $("#import-file").click());
-$("#import-file").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
-    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
-    render(); setStatus("Wczytano kopię zapasową");
-  } catch { setStatus("Nieprawidłowy plik kopii"); }
-  e.target.value = "";
-});
-
-render();
+        garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); render();
       }))
     ));
   });
@@ -502,8 +531,14 @@ render();
 function renderVision(m) {
   m.append(h("div", { cls: "mhead" }, h("h2", {}, "Vision 2027"), h("p", { cls: "sub" }, "Twoje tablice i notatki")));
 
-  const file = h("input", { cls: "file", type: "file", accept: "image/*", multiple: "" });
-  const text = h("textarea", { placeholder: "Dopisz, co chcesz, co czujesz, co to dla Ciebie znaczy..." });
+  const file = h("input", { cls: "native-file", type: "file", accept: "image/*", multiple: "", id: "vision-file", "aria-label": "Zdjęcia do tablicy wizji" });
+  const fileBtn = h("label", { cls: "file-btn", for: "vision-file" }, "＋ Dodaj zdjęcia");
+  const fileName = h("span", { cls: "file-name" }, "Nie wybrano plików");
+  file.addEventListener("change", () => {
+    const n = file.files.length;
+    fileName.textContent = n ? (n === 1 ? file.files[0].name : n + " zdjęć") : "Nie wybrano plików";
+  });
+  const text = h("textarea", { placeholder: "Dopisz, co chcesz, co czujesz, co to dla Ciebie znaczy...", "aria-label": "Notatka do tablicy wizji" });
   const add = h("button", { cls: "pill", type: "button", on: { click: async () => {
     const t = text.value.trim();
     const files = [...file.files];
@@ -520,88 +555,9 @@ function renderVision(m) {
       setStatus("Brakuje miejsca w przeglądarce, usuń część wpisów z plikami");
       return;
     }
-    document.addEventListener("click", e => {
-  const btn = e.target.closest("button.pill, .tab");
-  if (!btn) return;
-  const s = document.createElement("span");
-  s.className = "bloom-pop";
-  s.textContent = "✿";
-  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
-  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 700);
-});
-
-// 8. Countdown to Spring (March 21)
-(function() {
-  const now = new Date();
-  let spring = new Date(now.getFullYear(), 2, 21);
-  if (now > spring) spring = new Date(now.getFullYear() + 1, 2, 21);
-  $("#spring-days").textContent = Math.ceil((spring - now) / 86400000);
-})();
-
-// 12. Gratitude Jar
-const jar = load("garden-jar-v1", []);
-$("#jar-add").addEventListener("click", () => {
-  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
-  jar.push(v); store("garden-jar-v1", jar);
-  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
-});
-$("#jar-pick").addEventListener("click", () => {
-  $("#jar-out").textContent = jar.length
-    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
-    : "Słoik jest jeszcze pusty.";
-});
-
-// Theme toggle
-const tBtn = $("#theme-btn");
-function applyTheme(t) {
-  if (t) document.documentElement.setAttribute("data-theme", t);
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀" : "☾";
-}
-applyTheme(load("garden-theme", ""));
-tBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  store("garden-theme", next); applyTheme(next);
-});
-
-// Falling background petals
-for (let i = 0; i < 10; i++) {
-  const p = document.createElement("span");
-  p.className = "bg-petal";
-  p.style.left = Math.random() * 100 + "vw";
-  p.style.animationDuration = (12 + Math.random() * 10) + "s";
-  p.style.animationDelay = (-Math.random() * 15) + "s";
-  document.body.appendChild(p);
-}
-
-// Backup Export / Import
-$("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, jar };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "my-blooming-garden-backup.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
-$("#import-btn").addEventListener("click", () => $("#import-file").click());
-$("#import-file").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
-    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
-    render(); setStatus("Wczytano kopię zapasową");
-  } catch { setStatus("Nieprawidłowy plik kopii"); }
-  e.target.value = "";
-});
-
-render();
+    render(); setStatus("Dodano do tablicy ✓");
   } } }, "Dodaj");
-  m.append(h("section", { cls: "box" }, text, h("div", { cls: "row" }, file, add)));
+  m.append(h("section", { cls: "box" }, text, h("div", { cls: "row" }, h("div", { cls: "file-wrap" }, file, fileBtn, fileName), add)));
 
   if (!visionItems.length) {
     m.append(h("p", { cls: "empty" }, "Dodaj pierwszy plik albo myśl, np. zdjęcie, kolor, cytat."));
@@ -615,93 +571,14 @@ render();
         h("div", {}, h("div", { cls: "post-author" }, "Vision 2027"), h("div", { cls: "meta" }, fmtDate(it.ts)))
       )
     );
-    if (it.images.length) {
+    if (it.images && it.images.length) {
       const grid = h("div", { cls: "grid" });
-      it.images.forEach(src => grid.append(h("div", { cls: "thumb" }, h("img", { src, alt: "" }))));
+      it.images.forEach(src => grid.append(h("div", { cls: "thumb" }, h("img", { src, alt: "", loading: "lazy" }))));
       card.append(grid);
     }
     if (it.text) card.append(h("p", {}, it.text));
     card.append(h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
-      visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); document.addEventListener("click", e => {
-  const btn = e.target.closest("button.pill, .tab");
-  if (!btn) return;
-  const s = document.createElement("span");
-  s.className = "bloom-pop";
-  s.textContent = "✿";
-  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
-  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 700);
-});
-
-// 8. Countdown to Spring (March 21)
-(function() {
-  const now = new Date();
-  let spring = new Date(now.getFullYear(), 2, 21);
-  if (now > spring) spring = new Date(now.getFullYear() + 1, 2, 21);
-  $("#spring-days").textContent = Math.ceil((spring - now) / 86400000);
-})();
-
-// 12. Gratitude Jar
-const jar = load("garden-jar-v1", []);
-$("#jar-add").addEventListener("click", () => {
-  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
-  jar.push(v); store("garden-jar-v1", jar);
-  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
-});
-$("#jar-pick").addEventListener("click", () => {
-  $("#jar-out").textContent = jar.length
-    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
-    : "Słoik jest jeszcze pusty.";
-});
-
-// Theme toggle
-const tBtn = $("#theme-btn");
-function applyTheme(t) {
-  if (t) document.documentElement.setAttribute("data-theme", t);
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀" : "☾";
-}
-applyTheme(load("garden-theme", ""));
-tBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  store("garden-theme", next); applyTheme(next);
-});
-
-// Falling background petals
-for (let i = 0; i < 10; i++) {
-  const p = document.createElement("span");
-  p.className = "bg-petal";
-  p.style.left = Math.random() * 100 + "vw";
-  p.style.animationDuration = (12 + Math.random() * 10) + "s";
-  p.style.animationDelay = (-Math.random() * 15) + "s";
-  document.body.appendChild(p);
-}
-
-// Backup Export / Import
-$("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, jar };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "my-blooming-garden-backup.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
-$("#import-btn").addEventListener("click", () => $("#import-file").click());
-$("#import-file").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
-    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
-    render(); setStatus("Wczytano kopię zapasową");
-  } catch { setStatus("Nieprawidłowy plik kopii"); }
-  e.target.value = "";
-});
-
-render();
+      visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); render();
     })));
     board.append(card);
   });
@@ -709,145 +586,74 @@ render();
 }
 
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
-  view = b.dataset.view; document.addEventListener("click", e => {
-  const btn = e.target.closest("button.pill, .tab");
-  if (!btn) return;
-  const s = document.createElement("span");
-  s.className = "bloom-pop";
-  s.textContent = "✿";
-  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
-  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 700);
-});
-
-// 8. Countdown to Spring (March 21)
-(function() {
-  const now = new Date();
-  let spring = new Date(now.getFullYear(), 2, 21);
-  if (now > spring) spring = new Date(now.getFullYear() + 1, 2, 21);
-  $("#spring-days").textContent = Math.ceil((spring - now) / 86400000);
-})();
-
-// 12. Gratitude Jar
-const jar = load("garden-jar-v1", []);
-$("#jar-add").addEventListener("click", () => {
-  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
-  jar.push(v); store("garden-jar-v1", jar);
-  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
-});
-$("#jar-pick").addEventListener("click", () => {
-  $("#jar-out").textContent = jar.length
-    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
-    : "Słoik jest jeszcze pusty.";
-});
-
-// Theme toggle
-const tBtn = $("#theme-btn");
-function applyTheme(t) {
-  if (t) document.documentElement.setAttribute("data-theme", t);
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀" : "☾";
-}
-applyTheme(load("garden-theme", ""));
-tBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  store("garden-theme", next); applyTheme(next);
-});
-
-// Falling background petals
-for (let i = 0; i < 10; i++) {
-  const p = document.createElement("span");
-  p.className = "bg-petal";
-  p.style.left = Math.random() * 100 + "vw";
-  p.style.animationDuration = (12 + Math.random() * 10) + "s";
-  p.style.animationDelay = (-Math.random() * 15) + "s";
-  document.body.appendChild(p);
-}
-
-// Backup Export / Import
-$("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, jar };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "my-blooming-garden-backup.json";
-  a.click();
-  URL.revokeObjectURL(a.href);
-});
-$("#import-btn").addEventListener("click", () => $("#import-file").click());
-$("#import-file").addEventListener("change", async e => {
-  const f = e.target.files[0]; if (!f) return;
-  try {
-    const d = JSON.parse(await f.text());
-    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
-    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
-    render(); setStatus("Wczytano kopię zapasową");
-  } catch { setStatus("Nieprawidłowy plik kopii"); }
-  e.target.value = "";
-});
-
-render();
+  view = b.dataset.view; render();
 }));
 
+// Kwiat przy kliknięciu
 document.addEventListener("click", e => {
   const btn = e.target.closest("button.pill, .tab");
   if (!btn) return;
   const s = document.createElement("span");
   s.className = "bloom-pop";
   s.textContent = "✿";
-  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
-  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
+  const r = btn.getBoundingClientRect();
+  s.style.left = (e.clientX || r.left + r.width / 2) + "px";
+  s.style.top = ((e.clientY || r.top) - 6) + "px";
   document.body.appendChild(s);
   setTimeout(() => s.remove(), 700);
 });
 
-// 8. Countdown to Spring (March 21)
-(function() {
+// Odliczanie do wiosny (21 marca)
+(function () {
   const now = new Date();
   let spring = new Date(now.getFullYear(), 2, 21);
   if (now > spring) spring = new Date(now.getFullYear() + 1, 2, 21);
   $("#spring-days").textContent = Math.ceil((spring - now) / 86400000);
 })();
 
-// 12. Gratitude Jar
+// Słoik dobrych chwil
 const jar = load("garden-jar-v1", []);
+function jarOut(msg, isNew) {
+  const o = $("#jar-out"); o.textContent = msg; o.classList.remove("new");
+  if (isNew) { void o.offsetWidth; o.classList.add("new"); }
+}
 $("#jar-add").addEventListener("click", () => {
   const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
   jar.push(v); store("garden-jar-v1", jar);
-  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
+  inp.value = ""; jarOut("Wrzucono do słoika (" + jar.length + ")", true);
 });
 $("#jar-pick").addEventListener("click", () => {
-  $("#jar-out").textContent = jar.length
-    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
-    : "Słoik jest jeszcze pusty.";
+  jarOut(jar.length ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”" : "Słoik jest jeszcze pusty.", true);
 });
+$("#jar-in").addEventListener("keydown", e => { if (e.key === "Enter") $("#jar-add").click(); });
 
-// Theme toggle
+// Motyw
 const tBtn = $("#theme-btn");
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
-  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  const dark = document.documentElement.getAttribute("data-theme") === "dark"
+    || (!document.documentElement.hasAttribute("data-theme") && window.matchMedia("(prefers-color-scheme: dark)").matches);
   tBtn.textContent = dark ? "☀" : "☾";
 }
 applyTheme(load("garden-theme", ""));
 tBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  store("garden-theme", next); applyTheme(next);
+  applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  store("garden-theme", document.documentElement.getAttribute("data-theme"));
 });
 
-// Falling background petals
-for (let i = 0; i < 10; i++) {
-  const p = document.createElement("span");
-  p.className = "bg-petal";
-  p.style.left = Math.random() * 100 + "vw";
-  p.style.animationDuration = (12 + Math.random() * 10) + "s";
-  p.style.animationDelay = (-Math.random() * 15) + "s";
-  document.body.appendChild(p);
+// Spadające płatki
+if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  for (let i = 0; i < 10; i++) {
+    const p = document.createElement("span");
+    p.className = "bg-petal";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (12 + Math.random() * 10) + "s";
+    p.style.animationDelay = (-Math.random() * 15) + "s";
+    document.body.appendChild(p);
+  }
 }
 
-// Backup Export / Import
+// Kopia zapasowa
 $("#export-btn").addEventListener("click", () => {
   const data = { garden, visionItems, jar };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
@@ -865,7 +671,7 @@ $("#import-file").addEventListener("change", async e => {
     if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
     if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
     if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
-    render(); setStatus("Wczytano kopię zapasową");
+    render(); setStatus("Wczytano kopię zapasową ✓");
   } catch { setStatus("Nieprawidłowy plik kopii"); }
   e.target.value = "";
 });
