@@ -76,7 +76,7 @@ body {
 
 /* ---------- sidebars ---------- */
 aside {
-  width: 236px; flex-shrink: 0; padding: 1.8rem 1.1rem 2rem;
+  width: 236px; min-width: 0; flex-shrink: 0; padding: 1.8rem 1.1rem 2rem;
   position: sticky; top: 0; height: 100vh; overflow-y: auto;
   background: linear-gradient(180deg, rgba(200, 125, 135, .22), rgba(240, 196, 203, .16));
   backdrop-filter: blur(10px);
@@ -272,7 +272,7 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
 
 /* ---------- side boxes ---------- */
 .side-box {
-  background: var(--surface); backdrop-filter: blur(10px);
+  background: var(--surface); backdrop-filter: blur(10px); min-width: 0;
   border: 1px solid var(--line); border-radius: 16px;
   padding: 1.05rem; margin-bottom: 0; font-size: .86rem; text-align: center;
   box-shadow: 0 2px 8px rgba(200,125,135,.08), 0 10px 22px rgba(120,80,90,.05);
@@ -289,8 +289,8 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
 }
 .side-box p { margin: 0; }
 .side-box .hint { font-family: var(--sans); font-size: .78rem; color: var(--muted); line-height: 1.55; }
-.side-box .gif-box { padding: .45rem; }
-.side-box .gif-box img { width: 100%; height: auto; max-height: 260px; object-fit: contain; border-radius: 12px; display: block; }
+.side-box.gif-box { padding: .45rem; }
+.side-box.gif-box img { width: 100%; height: auto; border-radius: 12px; display: block; object-fit: cover; }
 .count-num {
   font-family: var(--serif); font-size: 2.3rem; line-height: 1; color: var(--side);
   margin: .15rem 0 .3rem;
@@ -362,7 +362,7 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
   .navrow + .navrow { margin-top: .55rem; }
   .navrow .tab { width: auto; padding: .45rem .8rem; }
   #theme-btn { top: .6rem; right: .7rem; }
-  .side-box .gif-box img { max-height: 200px; object-fit: contain; }
+  .side-box.gif-box img { max-height: 200px; object-fit: cover; }
   aside.right-side { padding: 1.1rem; }
   .prompt p { font-size: 1.2rem; }
   .card { padding: 1.15rem 1.15rem; }
