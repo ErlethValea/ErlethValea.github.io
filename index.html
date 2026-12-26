@@ -50,6 +50,13 @@ aside {
 }
 .tab:hover { background: var(--line); }
 .tab.on { background: var(--paper); box-shadow: 0 2px 8px rgba(120,80,90,.06); }
+aside.right-side {
+  border-right: none; border-left: 1px solid var(--line);
+}
+.side-box {
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+  padding: 1rem; margin-bottom: 1rem; font-size: .88rem; color: var(--muted); text-align: center;
+}
 main { max-width: 780px; margin: 0 auto; padding: 0; }
 h2 { font-family: "Times New Roman", Times, serif; font-weight: 400; font-size: 1.9rem; margin: 0; }
 .sub { color: var(--muted); font-style: italic; font-family: "Times New Roman", Times, serif; font-size: 1.05rem; margin: .2rem 0 2rem; }
@@ -120,6 +127,9 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
     <header class="banner"><h1>My Blooming Garden</h1></header>
     <main id="view"></main>
   </div>
+  <aside class="right-side">
+    <div class="side-box">Miejsce na Twoje widgety, zdjęcia i animacje ✿</div>
+  </aside>
 </div>
 
 <script>
