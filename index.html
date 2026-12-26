@@ -96,8 +96,6 @@ aside.right-side {
   font-family: var(--serif); font-style: italic; font-size: 1.45rem; line-height: 1.15;
   margin: 0 0 1.6rem .35rem; color: var(--ink); letter-spacing: .01em;
 }
-.brand small { display: block; font-family: var(--sans); font-style: normal; font-size: .62rem;
-  letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: .25rem; }
 .label {
   font-size: .63rem; letter-spacing: .18em; text-transform: uppercase;
   color: var(--muted); margin: 1.5rem 0 .55rem .35rem;
@@ -357,7 +355,6 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
 }
 @media (max-width: 400px) {
   .brand { font-size: 1.2rem; }
-  .brand small { font-size: .56rem; letter-spacing: .14em; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
@@ -370,7 +367,7 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
 
 <div class="app">
   <aside id="sidebar">
-    <div class="brand">My Blooming Garden<small>ogień i pisanie</small></div>
+    <div class="brand">My Blooming Garden</div>
     <div class="navrow">
       <p class="label">Widoki</p>
       <button class="tab" data-view="garden" type="button"><span class="dot"></span>Ogród</button>
