@@ -47,8 +47,18 @@ h2 { font-family: "Times New Roman", Times, serif; font-weight: 400; font-size: 
 button.pill {
   font: inherit; font-size: .83rem; color: var(--ink); background: var(--accent); border: 1px solid var(--side);
   border-radius: 999px; padding: .32rem .95rem; cursor: pointer;
+  transition: box-shadow .28s ease, transform .15s ease;
 }
-button.pill:hover { background: var(--accent); }
+button.pill:hover { box-shadow: 0 4px 14px rgba(200, 125, 135, 0.35); }
+button.pill:active { transform: scale(0.96); box-shadow: 0 0 18px rgba(200, 125, 135, 0.65); }
+.bloom-pop {
+  position: fixed; pointer-events: none; z-index: 999; font-size: 14px; color: #C87D87;
+  animation: pop-up .65s ease-out forwards;
+}
+@keyframes pop-up {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(1.2); }
+}
 .box { background: var(--paper); border-radius: 18px; padding: 1.2rem; box-shadow: 0 6px 24px rgba(120,80,90,.06); margin-bottom: 2rem; }
 input.line, textarea {
   width: 100%; font: inherit; color: var(--ink); background: transparent; border: none; outline: none; resize: vertical;
@@ -168,7 +178,19 @@ function renderGarden(m) {
         const text = body.value.trim(); if (!text) return;
         garden.push({ id: String(Date.now()), ts: Date.now(), title: title.value.trim(), body: text });
         if (!store("garden-v1", garden)) setStatus("Nie udało się zapisać wpisu w tej przeglądarce");
-        render();
+        document.addEventListener("click", e => {
+  const btn = e.target.closest("button.pill, .tab");
+  if (!btn) return;
+  const s = document.createElement("span");
+  s.className = "bloom-pop";
+  s.textContent = "✿";
+  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
+  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
+
+render();
       } } }, "Zapisz")))
   );
   const list = h("section");
@@ -182,7 +204,19 @@ function renderGarden(m) {
       e.title ? h("h3", {}, e.title) : null,
       h("p", {}, e.body),
       h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
-        garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); render();
+        garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); document.addEventListener("click", e => {
+  const btn = e.target.closest("button.pill, .tab");
+  if (!btn) return;
+  const s = document.createElement("span");
+  s.className = "bloom-pop";
+  s.textContent = "✿";
+  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
+  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
+
+render();
       }))
     ));
   });
@@ -210,7 +244,19 @@ function renderVision(m) {
       setStatus("Brakuje miejsca w przeglądarce, usuń część wpisów z plikami");
       return;
     }
-    render();
+    document.addEventListener("click", e => {
+  const btn = e.target.closest("button.pill, .tab");
+  if (!btn) return;
+  const s = document.createElement("span");
+  s.className = "bloom-pop";
+  s.textContent = "✿";
+  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
+  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
+
+render();
   } } }, "Dodaj");
   m.append(h("section", { cls: "box" }, text, h("div", { cls: "row" }, file, add)));
 
@@ -233,7 +279,19 @@ function renderVision(m) {
     }
     if (it.text) card.append(h("p", {}, it.text));
     card.append(h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
-      visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); render();
+      visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); document.addEventListener("click", e => {
+  const btn = e.target.closest("button.pill, .tab");
+  if (!btn) return;
+  const s = document.createElement("span");
+  s.className = "bloom-pop";
+  s.textContent = "✿";
+  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
+  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
+
+render();
     })));
     board.append(card);
   });
@@ -241,8 +299,32 @@ function renderVision(m) {
 }
 
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
-  view = b.dataset.view; render();
+  view = b.dataset.view; document.addEventListener("click", e => {
+  const btn = e.target.closest("button.pill, .tab");
+  if (!btn) return;
+  const s = document.createElement("span");
+  s.className = "bloom-pop";
+  s.textContent = "✿";
+  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
+  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
+
+render();
 }));
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("button.pill, .tab");
+  if (!btn) return;
+  const s = document.createElement("span");
+  s.className = "bloom-pop";
+  s.textContent = "✿";
+  s.style.left = (e.clientX || (btn.getBoundingClientRect().left + btn.offsetWidth / 2)) + "px";
+  s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
+  document.body.appendChild(s);
+  setTimeout(() => s.remove(), 700);
+});
 
 render();
 </script>
