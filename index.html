@@ -467,7 +467,6 @@ function render() {
 }
 
 function renderGarden(m) {
-  m.prepend(h("div", { cls: "mhead" }, h("h2", {}, "Ogród")));
   const title = h("input", { cls: "line", type: "text", placeholder: "Tytuł (opcjonalnie)", "aria-label": "Tytuł wpisu" });
   const body = h("textarea", { placeholder: "Pisz, co chcesz...", "aria-label": "Treść wpisu" });
   m.append(
