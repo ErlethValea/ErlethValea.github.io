@@ -55,8 +55,19 @@ aside.right-side {
 }
 .side-box {
   background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
-  padding: 1rem; margin-bottom: 1rem; font-size: .88rem; color: var(--muted); text-align: center;
+  padding: 1rem; margin-bottom: 1rem; font-size: .88rem; text-align: center;
 }
+.side-box h3 { font-size: 1rem; font-weight: 500; margin: 0 0 .5rem; color: var(--side); }
+.plant-stage { font-size: 2.1rem; margin: .2rem 0; }
+.breath-wrap { display: flex; flex-direction: column; align-items: center; gap: .6rem; padding: .3rem 0; }
+.breath-circle {
+  width: 54px; height: 54px; border-radius: 50%; background: var(--accent); border: 1px solid var(--side);
+  display: flex; align-items: center; justify-content: center; font-size: .75rem;
+  transition: transform 4s ease-in-out;
+}
+.breath-circle.inhale { transform: scale(1.4); }
+.jar-in { width: 100%; font: inherit; font-size: .85rem; background: transparent; border: none; border-bottom: 1px solid var(--line); padding: .25rem 0; margin-bottom: .6rem; outline: none; color: var(--ink); }
+.jar-out { font-style: italic; font-size: .85rem; color: var(--muted); min-height: 1.8rem; margin-top: .5rem; }
 main { max-width: 780px; margin: 0 auto; padding: 0; }
 h2 { font-family: "Times New Roman", Times, serif; font-weight: 400; font-size: 1.9rem; margin: 0; }
 .sub { color: var(--muted); font-style: italic; font-family: "Times New Roman", Times, serif; font-size: 1.05rem; margin: .2rem 0 2rem; }
@@ -128,7 +139,28 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
     <main id="view"></main>
   </div>
   <aside class="right-side">
-    <div class="side-box">Miejsce na Twoje widgety, zdjęcia i animacje ✿</div>
+    <div class="side-box">
+      <h3>Wirtualny kwiatek</h3>
+      <div class="plant-stage" id="plant-icon">🌱</div>
+      <div id="plant-info" style="font-size:.8rem; color:var(--muted); margin-bottom:.5rem"></div>
+      <button class="pill" id="water-btn" type="button">Podlej ✿</button>
+    </div>
+    <div class="side-box">
+      <h3>Chwila oddechu</h3>
+      <div class="breath-wrap">
+        <div class="breath-circle" id="breath-c">Spokój</div>
+        <button class="pill" id="breath-btn" type="button">Start</button>
+      </div>
+    </div>
+    <div class="side-box">
+      <h3>Słoik dobrych chwil</h3>
+      <input class="jar-in" id="jar-in" placeholder="Dobra rzecz z dziś...">
+      <div class="row" style="justify-content:center">
+        <button class="pill" id="jar-add" type="button">Wrzuć</button>
+        <button class="pill" id="jar-pick" type="button">Wylosuj</button>
+      </div>
+      <div class="jar-out" id="jar-out"></div>
+    </div>
   </aside>
 </div>
 
@@ -224,6 +256,51 @@ function renderGarden(m) {
   setTimeout(() => s.remove(), 700);
 });
 
+// 10. Virtual Plant
+let waters = Number(load("garden-plant-waters", 0));
+const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
+function drawPlant() {
+  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
+  $("#plant-icon").textContent = plantStages[idx];
+  $("#plant-info").textContent = "Podlano: " + waters + " razy";
+}
+drawPlant();
+$("#water-btn").addEventListener("click", () => {
+  waters++; store("garden-plant-waters", waters); drawPlant();
+});
+
+// 11. Breathing Circle
+let bId = null, bStep = 0;
+const bCircle = $("#breath-c");
+$("#breath-btn").addEventListener("click", function() {
+  if (bId) {
+    clearInterval(bId); bId = null; this.textContent = "Start";
+    bCircle.classList.remove("inhale"); bCircle.textContent = "Spokój"; return;
+  }
+  this.textContent = "Stop";
+  const run = () => {
+    const phase = bStep % 2;
+    bCircle.classList.toggle("inhale", phase === 0);
+    bCircle.textContent = phase === 0 ? "Wdech..." : "Wydech...";
+    bStep++;
+  };
+  run();
+  bId = setInterval(run, 4000);
+});
+
+// 12. Gratitude Jar
+const jar = load("garden-jar-v1", []);
+$("#jar-add").addEventListener("click", () => {
+  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
+  jar.push(v); store("garden-jar-v1", jar);
+  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
+});
+$("#jar-pick").addEventListener("click", () => {
+  $("#jar-out").textContent = jar.length
+    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
+    : "Słoik jest jeszcze pusty.";
+});
+
 render();
       } } }, "Zapisz")))
   );
@@ -248,6 +325,51 @@ render();
   s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
   document.body.appendChild(s);
   setTimeout(() => s.remove(), 700);
+});
+
+// 10. Virtual Plant
+let waters = Number(load("garden-plant-waters", 0));
+const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
+function drawPlant() {
+  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
+  $("#plant-icon").textContent = plantStages[idx];
+  $("#plant-info").textContent = "Podlano: " + waters + " razy";
+}
+drawPlant();
+$("#water-btn").addEventListener("click", () => {
+  waters++; store("garden-plant-waters", waters); drawPlant();
+});
+
+// 11. Breathing Circle
+let bId = null, bStep = 0;
+const bCircle = $("#breath-c");
+$("#breath-btn").addEventListener("click", function() {
+  if (bId) {
+    clearInterval(bId); bId = null; this.textContent = "Start";
+    bCircle.classList.remove("inhale"); bCircle.textContent = "Spokój"; return;
+  }
+  this.textContent = "Stop";
+  const run = () => {
+    const phase = bStep % 2;
+    bCircle.classList.toggle("inhale", phase === 0);
+    bCircle.textContent = phase === 0 ? "Wdech..." : "Wydech...";
+    bStep++;
+  };
+  run();
+  bId = setInterval(run, 4000);
+});
+
+// 12. Gratitude Jar
+const jar = load("garden-jar-v1", []);
+$("#jar-add").addEventListener("click", () => {
+  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
+  jar.push(v); store("garden-jar-v1", jar);
+  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
+});
+$("#jar-pick").addEventListener("click", () => {
+  $("#jar-out").textContent = jar.length
+    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
+    : "Słoik jest jeszcze pusty.";
 });
 
 render();
@@ -290,6 +412,51 @@ function renderVision(m) {
   setTimeout(() => s.remove(), 700);
 });
 
+// 10. Virtual Plant
+let waters = Number(load("garden-plant-waters", 0));
+const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
+function drawPlant() {
+  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
+  $("#plant-icon").textContent = plantStages[idx];
+  $("#plant-info").textContent = "Podlano: " + waters + " razy";
+}
+drawPlant();
+$("#water-btn").addEventListener("click", () => {
+  waters++; store("garden-plant-waters", waters); drawPlant();
+});
+
+// 11. Breathing Circle
+let bId = null, bStep = 0;
+const bCircle = $("#breath-c");
+$("#breath-btn").addEventListener("click", function() {
+  if (bId) {
+    clearInterval(bId); bId = null; this.textContent = "Start";
+    bCircle.classList.remove("inhale"); bCircle.textContent = "Spokój"; return;
+  }
+  this.textContent = "Stop";
+  const run = () => {
+    const phase = bStep % 2;
+    bCircle.classList.toggle("inhale", phase === 0);
+    bCircle.textContent = phase === 0 ? "Wdech..." : "Wydech...";
+    bStep++;
+  };
+  run();
+  bId = setInterval(run, 4000);
+});
+
+// 12. Gratitude Jar
+const jar = load("garden-jar-v1", []);
+$("#jar-add").addEventListener("click", () => {
+  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
+  jar.push(v); store("garden-jar-v1", jar);
+  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
+});
+$("#jar-pick").addEventListener("click", () => {
+  $("#jar-out").textContent = jar.length
+    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
+    : "Słoik jest jeszcze pusty.";
+});
+
 render();
   } } }, "Dodaj");
   m.append(h("section", { cls: "box" }, text, h("div", { cls: "row" }, file, add)));
@@ -325,6 +492,51 @@ render();
   setTimeout(() => s.remove(), 700);
 });
 
+// 10. Virtual Plant
+let waters = Number(load("garden-plant-waters", 0));
+const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
+function drawPlant() {
+  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
+  $("#plant-icon").textContent = plantStages[idx];
+  $("#plant-info").textContent = "Podlano: " + waters + " razy";
+}
+drawPlant();
+$("#water-btn").addEventListener("click", () => {
+  waters++; store("garden-plant-waters", waters); drawPlant();
+});
+
+// 11. Breathing Circle
+let bId = null, bStep = 0;
+const bCircle = $("#breath-c");
+$("#breath-btn").addEventListener("click", function() {
+  if (bId) {
+    clearInterval(bId); bId = null; this.textContent = "Start";
+    bCircle.classList.remove("inhale"); bCircle.textContent = "Spokój"; return;
+  }
+  this.textContent = "Stop";
+  const run = () => {
+    const phase = bStep % 2;
+    bCircle.classList.toggle("inhale", phase === 0);
+    bCircle.textContent = phase === 0 ? "Wdech..." : "Wydech...";
+    bStep++;
+  };
+  run();
+  bId = setInterval(run, 4000);
+});
+
+// 12. Gratitude Jar
+const jar = load("garden-jar-v1", []);
+$("#jar-add").addEventListener("click", () => {
+  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
+  jar.push(v); store("garden-jar-v1", jar);
+  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
+});
+$("#jar-pick").addEventListener("click", () => {
+  $("#jar-out").textContent = jar.length
+    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
+    : "Słoik jest jeszcze pusty.";
+});
+
 render();
     })));
     board.append(card);
@@ -345,6 +557,51 @@ document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click"
   setTimeout(() => s.remove(), 700);
 });
 
+// 10. Virtual Plant
+let waters = Number(load("garden-plant-waters", 0));
+const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
+function drawPlant() {
+  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
+  $("#plant-icon").textContent = plantStages[idx];
+  $("#plant-info").textContent = "Podlano: " + waters + " razy";
+}
+drawPlant();
+$("#water-btn").addEventListener("click", () => {
+  waters++; store("garden-plant-waters", waters); drawPlant();
+});
+
+// 11. Breathing Circle
+let bId = null, bStep = 0;
+const bCircle = $("#breath-c");
+$("#breath-btn").addEventListener("click", function() {
+  if (bId) {
+    clearInterval(bId); bId = null; this.textContent = "Start";
+    bCircle.classList.remove("inhale"); bCircle.textContent = "Spokój"; return;
+  }
+  this.textContent = "Stop";
+  const run = () => {
+    const phase = bStep % 2;
+    bCircle.classList.toggle("inhale", phase === 0);
+    bCircle.textContent = phase === 0 ? "Wdech..." : "Wydech...";
+    bStep++;
+  };
+  run();
+  bId = setInterval(run, 4000);
+});
+
+// 12. Gratitude Jar
+const jar = load("garden-jar-v1", []);
+$("#jar-add").addEventListener("click", () => {
+  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
+  jar.push(v); store("garden-jar-v1", jar);
+  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
+});
+$("#jar-pick").addEventListener("click", () => {
+  $("#jar-out").textContent = jar.length
+    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
+    : "Słoik jest jeszcze pusty.";
+});
+
 render();
 }));
 
@@ -358,6 +615,51 @@ document.addEventListener("click", e => {
   s.style.top = ((e.clientY || btn.getBoundingClientRect().top) - 6) + "px";
   document.body.appendChild(s);
   setTimeout(() => s.remove(), 700);
+});
+
+// 10. Virtual Plant
+let waters = Number(load("garden-plant-waters", 0));
+const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
+function drawPlant() {
+  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
+  $("#plant-icon").textContent = plantStages[idx];
+  $("#plant-info").textContent = "Podlano: " + waters + " razy";
+}
+drawPlant();
+$("#water-btn").addEventListener("click", () => {
+  waters++; store("garden-plant-waters", waters); drawPlant();
+});
+
+// 11. Breathing Circle
+let bId = null, bStep = 0;
+const bCircle = $("#breath-c");
+$("#breath-btn").addEventListener("click", function() {
+  if (bId) {
+    clearInterval(bId); bId = null; this.textContent = "Start";
+    bCircle.classList.remove("inhale"); bCircle.textContent = "Spokój"; return;
+  }
+  this.textContent = "Stop";
+  const run = () => {
+    const phase = bStep % 2;
+    bCircle.classList.toggle("inhale", phase === 0);
+    bCircle.textContent = phase === 0 ? "Wdech..." : "Wydech...";
+    bStep++;
+  };
+  run();
+  bId = setInterval(run, 4000);
+});
+
+// 12. Gratitude Jar
+const jar = load("garden-jar-v1", []);
+$("#jar-add").addEventListener("click", () => {
+  const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
+  jar.push(v); store("garden-jar-v1", jar);
+  inp.value = ""; $("#jar-out").textContent = "Wrzucono do słoika (" + jar.length + ")";
+});
+$("#jar-pick").addEventListener("click", () => {
+  $("#jar-out").textContent = jar.length
+    ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
+    : "Słoik jest jeszcze pusty.";
 });
 
 render();
