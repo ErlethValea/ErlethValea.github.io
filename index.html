@@ -169,12 +169,20 @@ function setStatus(msg) {
   s.textContent = msg; setTimeout(() => { if (s.textContent === msg) s.textContent = ""; }, 3500);
 }
 
+function gardenCountText(n) {
+  if (n === 1) return "1 wpis w Twoim ogrodzie";
+  const m = n % 10, m100 = n % 100;
+  if (m >= 2 && m <= 4 && (m100 < 12 || m100 > 14)) return n + " wpisy w Twoim ogrodzie";
+  return n + " wpisów w Twoim ogrodzie";
+}
+
 function render() {
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", view === b.dataset.view));
   const m = $("#view"); m.textContent = "";
   m.append(h("p", { id: "status", cls: "status" }));
   if (view === "garden") renderGarden(m); else renderVision(m);
-  m.append(h("footer", {}, "Wpisy i pliki zostają w tej przeglądarce"));
+  const total = garden.length + visionItems.length;
+  m.append(h("footer", {}, gardenCountText(total) + " · Wpisy i pliki zostają w tej przeglądarce"));
 }
 
 function renderGarden(m) {
