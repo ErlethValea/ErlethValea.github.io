@@ -25,8 +25,9 @@
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html, body { margin: 0; background: var(--bg); color: var(--ink); height: 100%; }
 body { font-family: "Times New Roman", Times, serif; font-weight: 400; line-height: 1.6; }
+.content-wrap { flex: 1; min-width: 0; padding: 1.5rem 2rem 4rem; }
 .banner {
-  width: calc(100% - 2rem); max-width: 780px; height: 230px; margin: 1.2rem auto 0;
+  width: 100%; max-width: 780px; height: 230px; margin: 0 auto 2rem;
   background: url("banner.jpg?v=2") center/cover no-repeat;
   display: flex; align-items: center; justify-content: center;
   border: 1px solid var(--line); border-radius: 18px; padding: 1rem; text-align: center;
@@ -49,7 +50,7 @@ aside {
 }
 .tab:hover { background: var(--line); }
 .tab.on { background: var(--paper); box-shadow: 0 2px 8px rgba(120,80,90,.06); }
-main { flex: 1; min-width: 0; max-width: 780px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
+main { max-width: 780px; margin: 0 auto; padding: 0; }
 h2 { font-family: "Times New Roman", Times, serif; font-weight: 400; font-size: 1.9rem; margin: 0; }
 .sub { color: var(--muted); font-style: italic; font-family: "Times New Roman", Times, serif; font-size: 1.05rem; margin: .2rem 0 2rem; }
 .mhead { margin-bottom: 1.5rem; }
@@ -95,19 +96,19 @@ textarea { min-height: 100px; font-size: 1rem; }
 .status { min-height: 1.2rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
 footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: center; }
 @media (max-width: 720px) {
-  .banner { height: 135px; }
+  .banner { height: 135px; margin-bottom: 1.5rem; }
+  .content-wrap { padding: 1.2rem 1.2rem 3rem; }
   .app { flex-direction: column; }
   aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--line); padding: 1rem; }
   .brand { margin-bottom: .5rem; }
   .label { display: none; }
   .navrow { display: flex; flex-wrap: wrap; gap: .3rem; }
   .navrow .tab { display: inline-block; width: auto; }
-  main { padding: 2rem 1.2rem 3rem; }
+  main { padding: 0; }
 }
 </style>
 </head>
 <body>
-<header class="banner"><h1>My Blooming Garden</h1></header>
 <div class="app">
   <aside>
     <div class="navrow">
@@ -115,7 +116,10 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
       <button class="tab" data-view="vision">Vision 2027</button>
     </div>
   </aside>
-  <main id="view"></main>
+  <div class="content-wrap">
+    <header class="banner"><h1>My Blooming Garden</h1></header>
+    <main id="view"></main>
+  </div>
 </div>
 
 <script>
