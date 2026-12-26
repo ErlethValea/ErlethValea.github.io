@@ -165,6 +165,14 @@ textarea { min-height: 100px; font-size: 1rem; }
   90% { opacity: .35; }
   100% { transform: translateY(105vh) rotate(260deg); opacity: 0; }
 }
+#theme-btn {
+  position: fixed; bottom: 1rem; right: 1rem; z-index: 20;
+  width: 34px; height: 34px; padding: 0; border-radius: 50%;
+  background: var(--paper); border: 1px solid var(--line); color: var(--ink);
+  cursor: pointer; font-size: .95rem; opacity: .75;
+  box-shadow: 0 2px 8px rgba(120,80,90,.12);
+}
+#theme-btn:hover { opacity: 1; }
 .app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
 .status { min-height: 1.2rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
 footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: center; }
@@ -195,12 +203,12 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
     <div class="navrow">
       <button class="tab" data-view="garden">Ogród</button>
       <button class="tab" data-view="vision">Vision 2027</button>
-      <button class="tab" id="theme-btn" type="button" style="margin-top:.8rem">☾ Tryb ciemny</button>
-      <button class="tab" id="export-btn" type="button">↓ Kopia zapasowa</button>
+      <button class="tab" id="export-btn" type="button" style="margin-top:.8rem">↓ Kopia zapasowa</button>
       <button class="tab" id="import-btn" type="button">↑ Wczytaj kopię</button>
       <input id="import-file" type="file" accept="application/json" hidden>
     </div>
   </aside>
+  <button id="theme-btn" type="button" aria-label="Przełącz tryb" title="Przełącz tryb">☾</button>
   <div class="content-wrap">
     <header class="banner"><h1>My Blooming Garden</h1></header>
     <main id="view"></main>
@@ -374,7 +382,7 @@ const tBtn = $("#theme-btn");
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+  tBtn.textContent = dark ? "☀" : "☾";
 }
 applyTheme(load("garden-theme", ""));
 tBtn.addEventListener("click", () => {
@@ -481,7 +489,7 @@ const tBtn = $("#theme-btn");
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+  tBtn.textContent = dark ? "☀" : "☾";
 }
 applyTheme(load("garden-theme", ""));
 tBtn.addEventListener("click", () => {
@@ -602,7 +610,7 @@ const tBtn = $("#theme-btn");
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+  tBtn.textContent = dark ? "☀" : "☾";
 }
 applyTheme(load("garden-theme", ""));
 tBtn.addEventListener("click", () => {
@@ -718,7 +726,7 @@ const tBtn = $("#theme-btn");
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+  tBtn.textContent = dark ? "☀" : "☾";
 }
 applyTheme(load("garden-theme", ""));
 tBtn.addEventListener("click", () => {
@@ -819,7 +827,7 @@ const tBtn = $("#theme-btn");
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+  tBtn.textContent = dark ? "☀" : "☾";
 }
 applyTheme(load("garden-theme", ""));
 tBtn.addEventListener("click", () => {
@@ -915,7 +923,7 @@ const tBtn = $("#theme-btn");
 function applyTheme(t) {
   if (t) document.documentElement.setAttribute("data-theme", t);
   const dark = document.documentElement.getAttribute("data-theme") === "dark";
-  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+  tBtn.textContent = dark ? "☀" : "☾";
 }
 applyTheme(load("garden-theme", ""));
 tBtn.addEventListener("click", () => {
