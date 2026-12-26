@@ -40,7 +40,7 @@ aside {
 }
 .tab:hover { background: var(--line); }
 .tab.on { background: var(--paper); box-shadow: 0 2px 8px rgba(120,80,90,.06); }
-main { flex: 1; min-width: 0; max-width: 760px; margin: 0 auto; padding: 3rem 2rem 4rem; }
+main { flex: 1; min-width: 0; max-width: 780px; margin: 0 auto; padding: 2.5rem 2rem 4rem; }
 h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: 1.9rem; margin: 0; }
 .sub { color: var(--muted); font-style: italic; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.05rem; margin: .2rem 0 2rem; }
 .mhead { margin-bottom: 1.5rem; }
@@ -59,8 +59,14 @@ input.line { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3re
 textarea { min-height: 100px; font-size: 1rem; }
 .row { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
 .row .file { margin-right: auto; font: inherit; font-size: .83rem; max-width: 100%; }
-.card { background: var(--paper); border-radius: 14px; padding: 1.15rem 1.3rem; margin-bottom: 1rem; box-shadow: 0 4px 16px rgba(120,80,90,.05); }
-.meta { font-size: .73rem; color: var(--muted); letter-spacing: .04em; margin-bottom: .35rem; }
+.card { background: var(--paper); border-radius: 16px; padding: 1.25rem 1.35rem; margin-bottom: 1rem; box-shadow: 0 4px 16px rgba(120,80,90,.05); border: 1px solid var(--line); }
+.post-head { display: flex; align-items: center; gap: .65rem; margin-bottom: .75rem; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--accent); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1rem; flex-shrink: 0; }
+.post-author { font-size: .85rem; font-weight: 400; line-height: 1.2; }
+.meta { font-size: .73rem; color: var(--muted); letter-spacing: .04em; }
+.card-actions { display: flex; justify-content: flex-end; gap: .5rem; margin-top: .9rem; padding-top: .7rem; border-top: 1px solid var(--line); }
+.board { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; align-items: start; }
+.board .card { margin-bottom: 0; }
 .card h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.25rem; margin: 0 0 .35rem; }
 .card p { margin: 0; white-space: pre-wrap; }
 .empty { text-align: center; color: var(--muted); font-style: italic; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.1rem; padding: 2rem 0; }
@@ -171,10 +177,13 @@ function renderGarden(m) {
   if (!garden.length) list.append(h("p", { cls: "empty" }, "Jeszcze pusto. Zacznij od czegokolwiek."));
   garden.slice().sort((a, b) => b.ts - a.ts).forEach(e => {
     list.append(h("article", { cls: "card" },
-      h("div", { cls: "meta" }, fmtDate(e.ts)),
+      h("div", { cls: "post-head" },
+        h("div", { cls: "avatar" }, "B"),
+        h("div", {}, h("div", { cls: "post-author" }, "My Blooming Garden"), h("div", { cls: "meta" }, fmtDate(e.ts)))
+      ),
       e.title ? h("h3", {}, e.title) : null,
       h("p", {}, e.body),
-      h("div", { cls: "row" }, confirmBtn("Usuń", () => {
+      h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
         garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); render();
       }))
     ));
@@ -211,19 +220,26 @@ function renderVision(m) {
     m.append(h("p", { cls: "empty" }, "Dodaj pierwszy plik albo myśl, np. zdjęcie, kolor, cytat."));
     return;
   }
+  const board = h("section", { cls: "board" });
   visionItems.slice().sort((a, b) => b.ts - a.ts).forEach(it => {
-    const card = h("article", { cls: "card" }, h("div", { cls: "meta" }, fmtDate(it.ts)));
+    const card = h("article", { cls: "card" },
+      h("div", { cls: "post-head" },
+        h("div", { cls: "avatar" }, "V"),
+        h("div", {}, h("div", { cls: "post-author" }, "Vision 2027"), h("div", { cls: "meta" }, fmtDate(it.ts)))
+      )
+    );
     if (it.images.length) {
       const grid = h("div", { cls: "grid" });
       it.images.forEach(src => grid.append(h("div", { cls: "thumb" }, h("img", { src, alt: "" }))));
       card.append(grid);
     }
     if (it.text) card.append(h("p", {}, it.text));
-    card.append(h("div", { cls: "row" }, confirmBtn("Usuń", () => {
+    card.append(h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
       visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); render();
     })));
-    m.append(card);
+    board.append(card);
   });
+  m.append(board);
 }
 
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
