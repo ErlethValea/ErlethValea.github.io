@@ -220,12 +220,6 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
     <main id="view"></main>
   </div>
   <aside class="right-side">
-    <div class="side-box">
-      <h3>Wirtualny kwiatek</h3>
-      <div class="plant-stage" id="plant-icon">🌱</div>
-      <div id="plant-info" style="font-size:.8rem; color:var(--muted); margin-bottom:.5rem"></div>
-      <button class="pill" id="water-btn" type="button">Podlej ✿</button>
-    </div>
     <div class="side-box" style="padding:.5rem">
       <img src="gif.gif" alt="Piwonia" style="width:100%; border-radius:10px; display:block;">
     </div>
@@ -338,19 +332,6 @@ function renderGarden(m) {
   setTimeout(() => s.remove(), 700);
 });
 
-// 10. Virtual Plant
-let waters = Number(load("garden-plant-waters", 0));
-const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
-function drawPlant() {
-  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
-  $("#plant-icon").textContent = plantStages[idx];
-  $("#plant-info").textContent = "Podlano: " + waters + " razy";
-}
-drawPlant();
-$("#water-btn").addEventListener("click", () => {
-  waters++; store("garden-plant-waters", waters); drawPlant();
-});
-
 // 8. Countdown to Spring (March 21)
 (function() {
   const now = new Date();
@@ -397,7 +378,7 @@ for (let i = 0; i < 10; i++) {
 
 // Backup Export / Import
 $("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, waters, jar };
+  const data = { garden, visionItems, jar };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -412,7 +393,6 @@ $("#import-file").addEventListener("change", async e => {
     const d = JSON.parse(await f.text());
     if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
     if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
     if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
     render(); setStatus("Wczytano kopię zapasową");
   } catch { setStatus("Nieprawidłowy plik kopii"); }
@@ -445,19 +425,6 @@ render();
   setTimeout(() => s.remove(), 700);
 });
 
-// 10. Virtual Plant
-let waters = Number(load("garden-plant-waters", 0));
-const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
-function drawPlant() {
-  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
-  $("#plant-icon").textContent = plantStages[idx];
-  $("#plant-info").textContent = "Podlano: " + waters + " razy";
-}
-drawPlant();
-$("#water-btn").addEventListener("click", () => {
-  waters++; store("garden-plant-waters", waters); drawPlant();
-});
-
 // 8. Countdown to Spring (March 21)
 (function() {
   const now = new Date();
@@ -504,7 +471,7 @@ for (let i = 0; i < 10; i++) {
 
 // Backup Export / Import
 $("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, waters, jar };
+  const data = { garden, visionItems, jar };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -519,7 +486,6 @@ $("#import-file").addEventListener("change", async e => {
     const d = JSON.parse(await f.text());
     if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
     if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
     if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
     render(); setStatus("Wczytano kopię zapasową");
   } catch { setStatus("Nieprawidłowy plik kopii"); }
@@ -566,19 +532,6 @@ function renderVision(m) {
   setTimeout(() => s.remove(), 700);
 });
 
-// 10. Virtual Plant
-let waters = Number(load("garden-plant-waters", 0));
-const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
-function drawPlant() {
-  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
-  $("#plant-icon").textContent = plantStages[idx];
-  $("#plant-info").textContent = "Podlano: " + waters + " razy";
-}
-drawPlant();
-$("#water-btn").addEventListener("click", () => {
-  waters++; store("garden-plant-waters", waters); drawPlant();
-});
-
 // 8. Countdown to Spring (March 21)
 (function() {
   const now = new Date();
@@ -625,7 +578,7 @@ for (let i = 0; i < 10; i++) {
 
 // Backup Export / Import
 $("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, waters, jar };
+  const data = { garden, visionItems, jar };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -640,7 +593,6 @@ $("#import-file").addEventListener("change", async e => {
     const d = JSON.parse(await f.text());
     if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
     if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
     if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
     render(); setStatus("Wczytano kopię zapasową");
   } catch { setStatus("Nieprawidłowy plik kopii"); }
@@ -682,19 +634,6 @@ render();
   setTimeout(() => s.remove(), 700);
 });
 
-// 10. Virtual Plant
-let waters = Number(load("garden-plant-waters", 0));
-const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
-function drawPlant() {
-  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
-  $("#plant-icon").textContent = plantStages[idx];
-  $("#plant-info").textContent = "Podlano: " + waters + " razy";
-}
-drawPlant();
-$("#water-btn").addEventListener("click", () => {
-  waters++; store("garden-plant-waters", waters); drawPlant();
-});
-
 // 8. Countdown to Spring (March 21)
 (function() {
   const now = new Date();
@@ -741,7 +680,7 @@ for (let i = 0; i < 10; i++) {
 
 // Backup Export / Import
 $("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, waters, jar };
+  const data = { garden, visionItems, jar };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -756,7 +695,6 @@ $("#import-file").addEventListener("change", async e => {
     const d = JSON.parse(await f.text());
     if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
     if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
     if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
     render(); setStatus("Wczytano kopię zapasową");
   } catch { setStatus("Nieprawidłowy plik kopii"); }
@@ -783,19 +721,6 @@ document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click"
   setTimeout(() => s.remove(), 700);
 });
 
-// 10. Virtual Plant
-let waters = Number(load("garden-plant-waters", 0));
-const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
-function drawPlant() {
-  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
-  $("#plant-icon").textContent = plantStages[idx];
-  $("#plant-info").textContent = "Podlano: " + waters + " razy";
-}
-drawPlant();
-$("#water-btn").addEventListener("click", () => {
-  waters++; store("garden-plant-waters", waters); drawPlant();
-});
-
 // 8. Countdown to Spring (March 21)
 (function() {
   const now = new Date();
@@ -842,7 +767,7 @@ for (let i = 0; i < 10; i++) {
 
 // Backup Export / Import
 $("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, waters, jar };
+  const data = { garden, visionItems, jar };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -857,7 +782,6 @@ $("#import-file").addEventListener("change", async e => {
     const d = JSON.parse(await f.text());
     if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
     if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
     if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
     render(); setStatus("Wczytano kopię zapasową");
   } catch { setStatus("Nieprawidłowy plik kopii"); }
@@ -879,19 +803,6 @@ document.addEventListener("click", e => {
   setTimeout(() => s.remove(), 700);
 });
 
-// 10. Virtual Plant
-let waters = Number(load("garden-plant-waters", 0));
-const plantStages = ["🌰", "🌱", "🌿", "🌷", "🌹"];
-function drawPlant() {
-  const idx = Math.min(plantStages.length - 1, Math.floor(waters / 2));
-  $("#plant-icon").textContent = plantStages[idx];
-  $("#plant-info").textContent = "Podlano: " + waters + " razy";
-}
-drawPlant();
-$("#water-btn").addEventListener("click", () => {
-  waters++; store("garden-plant-waters", waters); drawPlant();
-});
-
 // 8. Countdown to Spring (March 21)
 (function() {
   const now = new Date();
@@ -938,7 +849,7 @@ for (let i = 0; i < 10; i++) {
 
 // Backup Export / Import
 $("#export-btn").addEventListener("click", () => {
-  const data = { garden, visionItems, waters, jar };
+  const data = { garden, visionItems, jar };
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
@@ -953,7 +864,6 @@ $("#import-file").addEventListener("change", async e => {
     const d = JSON.parse(await f.text());
     if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
     if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
-    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
     if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
     render(); setStatus("Wczytano kopię zapasową");
   } catch { setStatus("Nieprawidłowy plik kopii"); }
