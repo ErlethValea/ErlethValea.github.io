@@ -23,6 +23,7 @@
   --muted: #9BBCAC; --accent: #CB96BA; --line: #435752; color-scheme: dark;
 }
 * { box-sizing: border-box; }
+:focus-visible { outline: 2px solid var(--side); outline-offset: 2px; }
 :root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 html, body { margin: 0; background: var(--bg); color: var(--ink); height: 100%; }
 body { font-family: "Times New Roman", Times, serif; font-weight: 400; line-height: 1.6; }
@@ -167,6 +168,14 @@ textarea { min-height: 100px; font-size: 1rem; }
 .app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
 .status { min-height: 1.2rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
 footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: center; }
+@media (max-width: 1024px) {
+  .app { flex-wrap: wrap; }
+  aside.right-side {
+    width: 100%; height: auto; position: static; border-left: none; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem;
+  }
+  aside.right-side .side-box { margin-bottom: 0; }
+}
 @media (max-width: 720px) {
   .banner { height: 135px; margin-bottom: 1.5rem; }
   .content-wrap { padding: 1.2rem 1.2rem 3rem; }
@@ -187,6 +196,9 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
       <button class="tab" data-view="garden">Ogród</button>
       <button class="tab" data-view="vision">Vision 2027</button>
       <button class="tab" id="theme-btn" type="button" style="margin-top:.8rem">☾ Tryb ciemny</button>
+      <button class="tab" id="export-btn" type="button">↓ Kopia zapasowa</button>
+      <button class="tab" id="import-btn" type="button">↑ Wczytaj kopię</button>
+      <input id="import-file" type="file" accept="application/json" hidden>
     </div>
   </aside>
   <div class="content-wrap">
@@ -380,6 +392,30 @@ for (let i = 0; i < 10; i++) {
   document.body.appendChild(p);
 }
 
+// Backup Export / Import
+$("#export-btn").addEventListener("click", () => {
+  const data = { garden, visionItems, waters, jar };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "my-blooming-garden-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
+    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
+    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
+    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
+    render(); setStatus("Wczytano kopię zapasową");
+  } catch { setStatus("Nieprawidłowy plik kopii"); }
+  e.target.value = "";
+});
+
 render();
       } } }, "Zapisz")))
   );
@@ -462,6 +498,30 @@ for (let i = 0; i < 10; i++) {
   p.style.animationDelay = (-Math.random() * 15) + "s";
   document.body.appendChild(p);
 }
+
+// Backup Export / Import
+$("#export-btn").addEventListener("click", () => {
+  const data = { garden, visionItems, waters, jar };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "my-blooming-garden-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
+    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
+    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
+    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
+    render(); setStatus("Wczytano kopię zapasową");
+  } catch { setStatus("Nieprawidłowy plik kopii"); }
+  e.target.value = "";
+});
 
 render();
       }))
@@ -560,6 +620,30 @@ for (let i = 0; i < 10; i++) {
   document.body.appendChild(p);
 }
 
+// Backup Export / Import
+$("#export-btn").addEventListener("click", () => {
+  const data = { garden, visionItems, waters, jar };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "my-blooming-garden-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
+    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
+    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
+    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
+    render(); setStatus("Wczytano kopię zapasową");
+  } catch { setStatus("Nieprawidłowy plik kopii"); }
+  e.target.value = "";
+});
+
 render();
   } } }, "Dodaj");
   m.append(h("section", { cls: "box" }, text, h("div", { cls: "row" }, file, add)));
@@ -652,6 +736,30 @@ for (let i = 0; i < 10; i++) {
   document.body.appendChild(p);
 }
 
+// Backup Export / Import
+$("#export-btn").addEventListener("click", () => {
+  const data = { garden, visionItems, waters, jar };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "my-blooming-garden-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
+    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
+    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
+    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
+    render(); setStatus("Wczytano kopię zapasową");
+  } catch { setStatus("Nieprawidłowy plik kopii"); }
+  e.target.value = "";
+});
+
 render();
     })));
     board.append(card);
@@ -729,6 +837,30 @@ for (let i = 0; i < 10; i++) {
   document.body.appendChild(p);
 }
 
+// Backup Export / Import
+$("#export-btn").addEventListener("click", () => {
+  const data = { garden, visionItems, waters, jar };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "my-blooming-garden-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
+    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
+    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
+    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
+    render(); setStatus("Wczytano kopię zapasową");
+  } catch { setStatus("Nieprawidłowy plik kopii"); }
+  e.target.value = "";
+});
+
 render();
 }));
 
@@ -800,6 +932,30 @@ for (let i = 0; i < 10; i++) {
   p.style.animationDelay = (-Math.random() * 15) + "s";
   document.body.appendChild(p);
 }
+
+// Backup Export / Import
+$("#export-btn").addEventListener("click", () => {
+  const data = { garden, visionItems, waters, jar };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "my-blooming-garden-backup.json";
+  a.click();
+  URL.revokeObjectURL(a.href);
+});
+$("#import-btn").addEventListener("click", () => $("#import-file").click());
+$("#import-file").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const d = JSON.parse(await f.text());
+    if (Array.isArray(d.garden)) { garden = d.garden; store("garden-v1", garden); }
+    if (Array.isArray(d.visionItems)) { visionItems = d.visionItems; store("vision-v2", visionItems); }
+    if (typeof d.waters === "number") { waters = d.waters; store("garden-plant-waters", waters); drawPlant(); }
+    if (Array.isArray(d.jar)) { jar.length = 0; jar.push(...d.jar); store("garden-jar-v1", jar); }
+    render(); setStatus("Wczytano kopię zapasową");
+  } catch { setStatus("Nieprawidłowy plik kopii"); }
+  e.target.value = "";
+});
 
 render();
 </script>
