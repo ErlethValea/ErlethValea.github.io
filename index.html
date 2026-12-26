@@ -16,7 +16,6 @@
   --shade: rgba(120, 80, 90, .08);
   --surface: rgba(255, 253, 249, .88);
   --surface-strong: rgba(255, 253, 249, .92);
-  --prompt-bg: rgba(255, 253, 249, .38);
   --hover-soft: rgba(255, 255, 255, .55);
   --file-hover: rgba(240, 196, 203, .30);
   --serif: "Cormorant Garamond", "Times New Roman", Times, serif;
@@ -29,7 +28,6 @@
     --muted: #9BBCAC; --accent: #CB96BA; --line: #435752; --shade: rgba(0,0,0,.25);
     --surface: rgba(45, 57, 54, .72);
     --surface-strong: rgba(45, 57, 54, .82);
-    --prompt-bg: rgba(45, 57, 54, .42);
     --hover-soft: rgba(203, 150, 186, .16);
     --file-hover: rgba(203, 150, 186, .2);
     color-scheme: dark;
@@ -40,7 +38,6 @@
   --muted: #9BBCAC; --accent: #CB96BA; --line: #435752; --shade: rgba(0,0,0,.25);
   --surface: rgba(45, 57, 54, .72);
   --surface-strong: rgba(45, 57, 54, .82);
-  --prompt-bg: rgba(45, 57, 54, .42);
   --hover-soft: rgba(203, 150, 186, .16);
   --file-hover: rgba(203, 150, 186, .2);
   color-scheme: dark;
@@ -162,16 +159,6 @@ h2 {
 }
 .sub { font-size: .86rem; color: var(--muted); margin: .35rem 0 0; font-style: italic; }
 
-.prompt {
-  text-align: center; padding: 1.5rem 1.25rem; margin-bottom: 2.2rem;
-  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
-  background: var(--prompt-bg);
-  border-radius: 4px;
-}
-.prompt p {
-  font-family: var(--serif); font-style: italic; font-size: 1.4rem; line-height: 1.4;
-  margin: 0 0 .9rem; color: var(--ink);
-}
 button.pill {
   font-family: var(--sans); font-size: .8rem; font-weight: 400; letter-spacing: .02em;
   color: var(--ink); background: var(--accent); border: 1px solid var(--side);
@@ -364,7 +351,6 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
   #theme-btn { top: .6rem; right: .7rem; }
   .side-box.gif-box img { max-height: 200px; object-fit: cover; }
   aside.right-side { padding: 1.1rem; }
-  .prompt p { font-size: 1.2rem; }
   .card { padding: 1.15rem 1.15rem; }
   .card h3 { font-size: 1.3rem; }
   .box { padding: 1.1rem; border-radius: 16px; }
@@ -455,14 +441,6 @@ function readFile(f) {
   return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
 }
 
-const PROMPTS = [
-  "Co dziś zrobiło mi dobrze?", "Napisz jedno zdanie, które nie musi być prawdziwe",
-  "Opisz dźwięk za oknem", "List do siebie sprzed roku",
-  "Co ostatnio sprawiło, że się uśmiechnęłam?", "Czego się ostatnio nie bałam spróbować?",
-  "Opisz miejsce w trzech zdaniach, jakbyś była w bajce", "Jaki kolor pasuje do dzisiejszego dnia?",
-  "Napisz, za czym tęsknię, bez tłumaczenia dlaczego", "Drobna rzecz, którą warto zauważyć dziś"
-];
-
 let garden = load("garden-v1", []);
 let visionItems = load("vision-v2", []);
 let view = "garden";
@@ -490,12 +468,9 @@ function render() {
 
 function renderGarden(m) {
   m.prepend(h("div", { cls: "mhead" }, h("h2", {}, "Ogród")));
-  const promptP = h("p", {}, PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
   const title = h("input", { cls: "line", type: "text", placeholder: "Tytuł (opcjonalnie)", "aria-label": "Tytuł wpisu" });
   const body = h("textarea", { placeholder: "Pisz, co chcesz...", "aria-label": "Treść wpisu" });
   m.append(
-    h("section", { cls: "prompt" }, promptP,
-      h("button", { cls: "pill", type: "button", on: { click: () => { promptP.textContent = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; } } }, "Inny impuls")),
     h("section", { cls: "box" }, title, body,
       h("div", { cls: "row" }, h("button", { cls: "pill", type: "button", on: { click: () => {
         const text = body.value.trim(); if (!text) return;
