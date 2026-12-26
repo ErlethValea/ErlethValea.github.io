@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>My Blooming Garden</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85' fill='%23C87D87'>✿</text></svg>">
 <meta name="claude:search" content="Delikatna, minimalistyczna przestrzeń z blogiem, pytaniami do inspiracji i tablicą wizji na nowy rok z plikami i notatkami. Zapisywane w przeglądarce.">
 <style>
 :root {
@@ -142,8 +143,18 @@ textarea { min-height: 100px; font-size: 1rem; }
 .card p { margin: 0; white-space: pre-wrap; }
 .empty { text-align: center; color: var(--muted); font-style: italic; font-family: "Times New Roman", Times, serif; font-size: 1.1rem; padding: 2rem 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: .8rem 0; }
-.thumb { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--line); }
-.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb { aspect-ratio: 1; border-radius: 6px; overflow: hidden; background: #fff; padding: 6px 6px 14px; border: 1px solid var(--line); box-shadow: 0 3px 10px rgba(120,80,90,.08); transition: transform .25s ease; transform: rotate(-1.2deg); }
+.thumb:nth-child(even) { transform: rotate(1.2deg); }
+.thumb:hover { transform: rotate(0deg) scale(1.03); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 3px; }
+.bg-petal { position: fixed; top: -20px; width: 10px; height: 14px; background: var(--accent); border-radius: 70% 30% 70% 30%; opacity: .35; pointer-events: none; z-index: 0; animation: fall linear infinite; }
+@keyframes fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 0; }
+  10% { opacity: .35; }
+  90% { opacity: .35; }
+  100% { transform: translateY(105vh) rotate(260deg); opacity: 0; }
+}
+.app { position: relative; z-index: 1; display: flex; min-height: 100vh; }
 .status { min-height: 1.2rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
 footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: center; }
 @media (max-width: 720px) {
@@ -165,6 +176,7 @@ footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: c
     <div class="navrow">
       <button class="tab" data-view="garden">Ogród</button>
       <button class="tab" data-view="vision">Vision 2027</button>
+      <button class="tab" id="theme-btn" type="button" style="margin-top:.8rem">☾ Tryb ciemny</button>
     </div>
   </aside>
   <div class="content-wrap">
@@ -324,6 +336,29 @@ $("#jar-pick").addEventListener("click", () => {
     : "Słoik jest jeszcze pusty.";
 });
 
+// Theme toggle
+const tBtn = $("#theme-btn");
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+}
+applyTheme(load("garden-theme", ""));
+tBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  store("garden-theme", next); applyTheme(next);
+});
+
+// Falling background petals
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement("span");
+  p.className = "bg-petal";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (12 + Math.random() * 10) + "s";
+  p.style.animationDelay = (-Math.random() * 15) + "s";
+  document.body.appendChild(p);
+}
+
 render();
       } } }, "Zapisz")))
   );
@@ -383,6 +418,29 @@ $("#jar-pick").addEventListener("click", () => {
     ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
     : "Słoik jest jeszcze pusty.";
 });
+
+// Theme toggle
+const tBtn = $("#theme-btn");
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+}
+applyTheme(load("garden-theme", ""));
+tBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  store("garden-theme", next); applyTheme(next);
+});
+
+// Falling background petals
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement("span");
+  p.className = "bg-petal";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (12 + Math.random() * 10) + "s";
+  p.style.animationDelay = (-Math.random() * 15) + "s";
+  document.body.appendChild(p);
+}
 
 render();
       }))
@@ -458,6 +516,29 @@ $("#jar-pick").addEventListener("click", () => {
     : "Słoik jest jeszcze pusty.";
 });
 
+// Theme toggle
+const tBtn = $("#theme-btn");
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+}
+applyTheme(load("garden-theme", ""));
+tBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  store("garden-theme", next); applyTheme(next);
+});
+
+// Falling background petals
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement("span");
+  p.className = "bg-petal";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (12 + Math.random() * 10) + "s";
+  p.style.animationDelay = (-Math.random() * 15) + "s";
+  document.body.appendChild(p);
+}
+
 render();
   } } }, "Dodaj");
   m.append(h("section", { cls: "box" }, text, h("div", { cls: "row" }, file, add)));
@@ -527,6 +608,29 @@ $("#jar-pick").addEventListener("click", () => {
     : "Słoik jest jeszcze pusty.";
 });
 
+// Theme toggle
+const tBtn = $("#theme-btn");
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+}
+applyTheme(load("garden-theme", ""));
+tBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  store("garden-theme", next); applyTheme(next);
+});
+
+// Falling background petals
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement("span");
+  p.className = "bg-petal";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (12 + Math.random() * 10) + "s";
+  p.style.animationDelay = (-Math.random() * 15) + "s";
+  document.body.appendChild(p);
+}
+
 render();
     })));
     board.append(card);
@@ -581,6 +685,29 @@ $("#jar-pick").addEventListener("click", () => {
     : "Słoik jest jeszcze pusty.";
 });
 
+// Theme toggle
+const tBtn = $("#theme-btn");
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+}
+applyTheme(load("garden-theme", ""));
+tBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  store("garden-theme", next); applyTheme(next);
+});
+
+// Falling background petals
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement("span");
+  p.className = "bg-petal";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (12 + Math.random() * 10) + "s";
+  p.style.animationDelay = (-Math.random() * 15) + "s";
+  document.body.appendChild(p);
+}
+
 render();
 }));
 
@@ -629,6 +756,29 @@ $("#jar-pick").addEventListener("click", () => {
     ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”"
     : "Słoik jest jeszcze pusty.";
 });
+
+// Theme toggle
+const tBtn = $("#theme-btn");
+function applyTheme(t) {
+  if (t) document.documentElement.setAttribute("data-theme", t);
+  const dark = document.documentElement.getAttribute("data-theme") === "dark";
+  tBtn.textContent = dark ? "☀ Tryb jasny" : "☾ Tryb ciemny";
+}
+applyTheme(load("garden-theme", ""));
+tBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  store("garden-theme", next); applyTheme(next);
+});
+
+// Falling background petals
+for (let i = 0; i < 10; i++) {
+  const p = document.createElement("span");
+  p.className = "bg-petal";
+  p.style.left = Math.random() * 100 + "vw";
+  p.style.animationDuration = (12 + Math.random() * 10) + "s";
+  p.style.animationDelay = (-Math.random() * 15) + "s";
+  document.body.appendChild(p);
+}
 
 render();
 </script>
