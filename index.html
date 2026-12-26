@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My blooming garden</title>
+<meta name="claude:search" content="Delikatna, minimalistyczna przestrzeń z blogiem, pytaniami do inspiracji i tablicą wizji na nowy rok z plikami i notatkami. Zapisywane w przeglądarce.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fbf7f4; --side: #f5ece9; --paper: #ffffff; --ink: #4a3f44;
+  --muted: #a8979d; --accent: #e8c4c4; --line: #f0e4e4;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #2a2326; --side: #241d20; --paper: #352d31; --ink: #f3e9ec;
+    --muted: #9d8f95; --accent: #7d5f68; --line: #44383d; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #2a2326; --side: #241d20; --paper: #352d31; --ink: #f3e9ec;
+  --muted: #9d8f95; --accent: #7d5f68; --line: #44383d; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+:root { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+html, body { margin: 0; background: var(--bg); color: var(--ink); height: 100%; }
+body { font-family: "Inter", system-ui, sans-serif; font-weight: 300; line-height: 1.6; }
+.app { display: flex; min-height: 100vh; }
+aside {
+  width: 230px; flex-shrink: 0; background: var(--side); padding: 1.5rem 1rem;
+  border-right: 1px solid var(--line); position: sticky; top: 0; height: 100vh; overflow-y: auto;
+}
+.brand { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.2rem; margin: 0 0 1.5rem .4rem; }
+.label { font-size: .7rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 1.4rem 0 .5rem .4rem; }
+.tab {
+  display: block; width: 100%; text-align: left; font: inherit; font-size: .92rem; color: var(--ink);
+  background: none; border: none; border-radius: 10px; padding: .45rem .6rem; cursor: pointer; margin-bottom: 2px;
+}
+.tab:hover { background: var(--line); }
+.tab.on { background: var(--paper); box-shadow: 0 2px 8px rgba(120,80,90,.06); }
+main { flex: 1; min-width: 0; max-width: 760px; padding: 3rem 2rem 4rem; }
+h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: 1.9rem; margin: 0; }
+.sub { color: var(--muted); font-style: italic; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.05rem; margin: .2rem 0 2rem; }
+.mhead { margin-bottom: 1.5rem; }
+.prompt { text-align: center; padding: 1.1rem 1rem; margin-bottom: 2rem; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.prompt p { font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-size: 1.25rem; margin: 0 0 .6rem; }
+button.pill {
+  font: inherit; font-size: .83rem; color: var(--ink); background: none; border: 1px solid var(--accent);
+  border-radius: 999px; padding: .32rem .95rem; cursor: pointer;
+}
+button.pill:hover { background: var(--accent); }
+.box { background: var(--paper); border-radius: 18px; padding: 1.2rem; box-shadow: 0 6px 24px rgba(120,80,90,.06); margin-bottom: 2rem; }
+input.line, textarea {
+  width: 100%; font: inherit; color: var(--ink); background: transparent; border: none; outline: none; resize: vertical;
+}
+input.line { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.3rem; padding-bottom: .5rem; border-bottom: 1px solid var(--line); margin-bottom: .7rem; }
+textarea { min-height: 100px; font-size: 1rem; }
+.row { display: flex; justify-content: flex-end; align-items: center; gap: .5rem; margin-top: .6rem; flex-wrap: wrap; }
+.row .file { margin-right: auto; font: inherit; font-size: .83rem; max-width: 100%; }
+.card { background: var(--paper); border-radius: 14px; padding: 1.15rem 1.3rem; margin-bottom: 1rem; box-shadow: 0 4px 16px rgba(120,80,90,.05); }
+.meta { font-size: .73rem; color: var(--muted); letter-spacing: .04em; margin-bottom: .35rem; }
+.card h3 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.25rem; margin: 0 0 .35rem; }
+.card p { margin: 0; white-space: pre-wrap; }
+.empty { text-align: center; color: var(--muted); font-style: italic; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.1rem; padding: 2rem 0; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: .6rem; margin: .8rem 0; }
+.thumb { aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: var(--line); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.status { min-height: 1.2rem; font-size: .8rem; color: var(--muted); margin-top: .5rem; }
+footer { color: var(--muted); font-size: .78rem; margin-top: 3rem; text-align: center; }
+@media (max-width: 720px) {
+  .app { flex-direction: column; }
+  aside { width: 100%; height: auto; position: static; border-right: none; border-bottom: 1px solid var(--line); padding: 1rem; }
+  .brand { margin-bottom: .5rem; }
+  .label { display: none; }
+  .navrow { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .navrow .tab { display: inline-block; width: auto; }
+  main { padding: 2rem 1.2rem 3rem; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <p class="brand">My blooming garden</p>
+    <div class="navrow">
+      <button class="tab" data-view="garden">Ogród</button>
+      <button class="tab" data-view="vision">Vision 2027</button>
+    </div>
+  </aside>
+  <main id="view"></main>
+</div>
+
+<script>
+const $ = s => document.querySelector(s);
+function h(tag, props = {}, ...kids) {
+  const e = document.createElement(tag);
+  for (const k in props) {
+    if (k === "on") for (const ev in props.on) e.addEventListener(ev, props.on[ev]);
+    else if (k === "cls") e.className = props[k];
+    else e.setAttribute(k, props[k]);
+  }
+  kids.flat().forEach(c => { if (c != null) e.append(c instanceof Node ? c : document.createTextNode(String(c))); });
+  return e;
+}
+function load(key, def) {
+  try { const v = JSON.parse(localStorage.getItem(key)); return v ?? def; } catch (e) { return def; }
+}
+function store(key, val) {
+  try { localStorage.setItem(key, JSON.stringify(val)); return true; } catch (e) { return false; }
+}
+function fmtDate(ts) {
+  return new Date(ts).toLocaleDateString("pl-PL", { day: "numeric", month: "long", year: "numeric" });
+}
+function confirmBtn(label, onOk) {
+  let armed = false;
+  const b = h("button", { cls: "pill", type: "button" }, label);
+  b.addEventListener("click", () => {
+    if (!armed) { armed = true; b.textContent = "Na pewno?"; setTimeout(() => { armed = false; b.textContent = label; }, 3000); return; }
+    onOk();
+  });
+  return b;
+}
+function readFile(f) {
+  return new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+}
+
+const PROMPTS = [
+  "Co dziś zrobiło mi dobrze?", "Napisz jedno zdanie, które nie musi być prawdziwe",
+  "Opisz dźwięk za oknem", "List do siebie sprzed roku",
+  "Co ostatnio sprawiło, że się uśmiechnęłam?", "Czego się ostatnio nie bałam spróbować?",
+  "Opisz miejsce w trzech zdaniach, jakbyś była w bajce", "Jaki kolor pasuje do dzisiejszego dnia?",
+  "Napisz, za czym tęsknię, bez tłumaczenia dlaczego", "Drobna rzecz, którą warto zauważyć dziś"
+];
+
+let garden = load("garden-v1", []);
+let visionItems = load("vision-v2", []);
+let view = "garden";
+
+function setStatus(msg) {
+  const s = $("#status"); if (!s) return;
+  s.textContent = msg; setTimeout(() => { if (s.textContent === msg) s.textContent = ""; }, 3500);
+}
+
+function render() {
+  document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", view === b.dataset.view));
+  const m = $("#view"); m.textContent = "";
+  m.append(h("p", { id: "status", cls: "status" }));
+  if (view === "garden") renderGarden(m); else renderVision(m);
+  m.append(h("footer", {}, "Wpisy i pliki zostają w tej przeglądarce"));
+}
+
+function renderGarden(m) {
+  m.prepend(h("div", { cls: "mhead" }, h("h2", {}, "Ogród"), h("p", { cls: "sub" }, "miejsce bez oceniania")));
+  const promptP = h("p", {}, PROMPTS[Math.floor(Math.random() * PROMPTS.length)]);
+  const title = h("input", { cls: "line", type: "text", placeholder: "Tytuł (opcjonalnie)" });
+  const body = h("textarea", { placeholder: "Pisz, co chcesz..." });
+  m.append(
+    h("section", { cls: "prompt" }, promptP,
+      h("button", { cls: "pill", type: "button", on: { click: () => { promptP.textContent = PROMPTS[Math.floor(Math.random() * PROMPTS.length)]; } } }, "Inny impuls")),
+    h("section", { cls: "box" }, title, body,
+      h("div", { cls: "row" }, h("button", { cls: "pill", type: "button", on: { click: () => {
+        const text = body.value.trim(); if (!text) return;
+        garden.push({ id: String(Date.now()), ts: Date.now(), title: title.value.trim(), body: text });
+        if (!store("garden-v1", garden)) setStatus("Nie udało się zapisać wpisu w tej przeglądarce");
+        render();
+      } } }, "Zapisz")))
+  );
+  const list = h("section");
+  if (!garden.length) list.append(h("p", { cls: "empty" }, "Jeszcze pusto. Zacznij od czegokolwiek."));
+  garden.slice().sort((a, b) => b.ts - a.ts).forEach(e => {
+    list.append(h("article", { cls: "card" },
+      h("div", { cls: "meta" }, fmtDate(e.ts)),
+      e.title ? h("h3", {}, e.title) : null,
+      h("p", {}, e.body),
+      h("div", { cls: "row" }, confirmBtn("Usuń", () => {
+        garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); render();
+      }))
+    ));
+  });
+  m.append(list);
+}
+
+function renderVision(m) {
+  m.append(h("div", { cls: "mhead" }, h("h2", {}, "Vision 2027"), h("p", { cls: "sub" }, "Twoje tablice i notatki")));
+
+  const file = h("input", { cls: "file", type: "file", accept: "image/*", multiple: "" });
+  const text = h("textarea", { placeholder: "Dopisz, co chcesz, co czujesz, co to dla Ciebie znaczy..." });
+  const add = h("button", { cls: "pill", type: "button", on: { click: async () => {
+    const t = text.value.trim();
+    const files = [...file.files];
+    if (!t && !files.length) return;
+    const images = [];
+    for (const f of files) {
+      if (f.size > 1.5e6) { setStatus("Jedno ze zdjęć jest za duże, wybierz mniejsze"); continue; }
+      images.push(await readFile(f));
+    }
+    const item = { id: String(Date.now()), ts: Date.now(), text: t, images };
+    visionItems.push(item);
+    if (!store("vision-v2", visionItems)) {
+      visionItems.pop();
+      setStatus("Brakuje miejsca w przeglądarce, usuń część wpisów z plikami");
+      return;
+    }
+    render();
+  } } }, "Dodaj");
+  m.append(h("section", { cls: "box" }, text, h("div", { cls: "row" }, file, add)));
+
+  if (!visionItems.length) {
+    m.append(h("p", { cls: "empty" }, "Dodaj pierwszy plik albo myśl, np. zdjęcie, kolor, cytat."));
+    return;
+  }
+  visionItems.slice().sort((a, b) => b.ts - a.ts).forEach(it => {
+    const card = h("article", { cls: "card" }, h("div", { cls: "meta" }, fmtDate(it.ts)));
+    if (it.images.length) {
+      const grid = h("div", { cls: "grid" });
+      it.images.forEach(src => grid.append(h("div", { cls: "thumb" }, h("img", { src, alt: "" }))));
+      card.append(grid);
+    }
+    if (it.text) card.append(h("p", {}, it.text));
+    card.append(h("div", { cls: "row" }, confirmBtn("Usuń", () => {
+      visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); render();
+    })));
+    m.append(card);
+  });
+}
+
+document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
+  view = b.dataset.view; render();
+}));
+
+render();
+</script>
+</body>
+</html>
