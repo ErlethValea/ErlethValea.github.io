@@ -87,8 +87,13 @@ body {
 .edge.left .sprig-mid { top: 42%; left: 4%; width: 120px; transform: rotate(18deg); opacity: .35; }
 .edge.left .sprig-bot { bottom: 6%; right: 6%; width: 140px; transform: rotate(8deg); opacity: .4; }
 .edge.right .sprig-top { top: 8%; left: 10%; width: 145px; transform: rotate(14deg); }
-.edge.right .sprig-mid { top: 46%; right: 2%; width: 115px; transform: rotate(-16deg); opacity: .35; }
-.edge.right .sprig-bot { bottom: 7%; left: 4%; width: 135px; transform: rotate(-8deg); opacity: .4; }
+.edge.right .lily { position: absolute; bottom: 14%; left: 14%; width: 168px; opacity: .85; }
+.edge.right .lily img { display: block; width: 100%; height: auto; border-radius: 14px; }
+.edge.right .lily::after {
+  content: ""; position: absolute; inset: -8px; border: 1px dashed var(--line);
+  border-radius: 20px; opacity: .7;
+}
+.edge.right .sprig-bot { bottom: 3%; left: 2%; width: 120px; transform: rotate(-8deg); opacity: .4; }
 @media (max-width: 1560px) { .edge { display: none; } }
 :root[data-theme="dark"] .edge .sprig { opacity: .28; }
 @media (prefers-color-scheme: dark) {
@@ -449,6 +454,9 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
       <circle cx="84" cy="8" r="5" fill="#C87D87"/>
     </svg>
   </span>
+  <span class="lily">
+    <img src="lily.gif" alt="" loading="lazy">
+  </span>
   <span class="sprig sprig-mid">
     <svg viewBox="0 0 130 150" xmlns="http://www.w3.org/2000/svg">
       <circle cx="65" cy="52" r="10" fill="#C87D87"/>
@@ -501,10 +509,6 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
       <div class="side-box gif-box">
         <img src="gif.gif" alt="Piwonia" loading="lazy">
         <p class="gif-caption">piwonia</p>
-      </div>
-      <div class="side-box gif-box">
-        <img src="lily.gif" alt="Lilia" loading="lazy">
-        <p class="gif-caption">lilia</p>
       </div>
       <div class="side-box">
         <h3>Odliczanie</h3>
