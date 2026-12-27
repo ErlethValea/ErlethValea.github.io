@@ -731,6 +731,7 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
     <nav class="topnav" aria-label="Widoki">
       <button class="on" data-view="garden" type="button">Ogród</button>
       <button data-view="vision" type="button">Vision 2027</button>
+      <button data-view="recipes" type="button">Przepisy</button>
     </nav>
   </header>
 
@@ -810,6 +811,7 @@ function readFile(f) {
 
 let garden = load("garden-v1", []);
 let visionItems = load("vision-v2", []);
+let recipeItems = load("recipes-v1", []);
 let view = "garden";
 
 function setStatus(msg) {
@@ -828,9 +830,14 @@ function render() {
   document.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("on", view === b.dataset.view));
   const m = $("#view"); m.textContent = "";
   m.append(h("p", { id: "status", cls: "status" }));
-  if (view === "garden") renderGarden(m); else renderVision(m);
-  const total = garden.length + visionItems.length;
-  m.append(h("footer", {}, gardenCountText(total) + " · Wpisy i pliki zostają w Twojej przeglądarce"));
+  if (view === "garden") renderGarden(m);
+  else if (view === "vision") renderVision(m);
+  else renderRecipes(m);
+  const counts = [];
+  if (garden.length) counts.push(gardenCountText(garden.length));
+  if (visionItems.length) counts.push(visionItems.length + (visionItems.length === 1 ? " zdjęcie na tablicy wizji" : " zdjęć na tablicy wizji"));
+  if (recipeItems.length) counts.push(recipeItems.length + (recipeItems.length === 1 ? " przepis" : " przepisów"));
+  m.append(h("footer", {}, (counts.join(" · ") || "Jeszcze pusto") + " · Wszystko zostaje w Twojej przeglądarce"));
 }
 
 function renderGarden(m) {
@@ -920,6 +927,45 @@ function renderVision(m) {
     board.append(card);
   });
   m.append(board);
+}
+
+function renderRecipes(m) {
+  m.append(h("div", { cls: "mhead" }, h("h2", {}, "Przepisy"), h("p", { cls: "sub" }, "To, co gotuję i zapisuję dla siebie")));
+
+  const name = h("input", { cls: "line", type: "text", placeholder: "Nazwa przepisu", "aria-label": "Nazwa przepisu" });
+  const tags = h("input", { cls: "line", type: "text", placeholder: "Kategorie (np. śniadanie, jesień)", "aria-label": "Kategorie przepisu" });
+  const body = h("textarea", { placeholder: "Składniki i kroki — po jednej linii...", "aria-label": "Treść przepisu" });
+  m.append(
+    h("section", { cls: "box" }, name, tags, body,
+      h("div", { cls: "row" }, h("button", { cls: "pill", type: "button", on: { click: () => {
+        const n = name.value.trim(), t = body.value.trim();
+        if (!n || !t) { setStatus("Podaj nazwę i treść przepisu"); return; }
+        recipeItems.push({ id: String(Date.now()), ts: Date.now(), name: n, tags: tags.value.trim(), body: t });
+        if (!store("recipes-v1", recipeItems)) setStatus("Nie udało się zapisać przepisu w tej przeglądarce");
+        render(); setStatus("Dodano przepis ✓");
+      } } }, "Zapisz")))
+  );
+
+  if (!recipeItems.length) {
+    m.append(h("p", { cls: "empty" }, "Jeszcze żadnego przepisu. Dodaj ten pierwszy."));
+    return;
+  }
+  const list = h("section");
+  recipeItems.slice().sort((a, b) => b.ts - a.ts).forEach(r => {
+    list.append(h("article", { cls: "card" },
+      h("h3", {}, r.name),
+      h("div", { cls: "post-head" },
+        h("div", { cls: "avatar" }, "P"),
+        r.tags ? h("span", { cls: "post-author" }, r.tags) : null,
+        h("span", { cls: "meta" }, fmtDate(r.ts))
+      ),
+      h("p", {}, r.body),
+      h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
+        recipeItems = recipeItems.filter(x => x.id !== r.id); store("recipes-v1", recipeItems); render();
+      }))
+    ));
+  });
+  m.append(list);
 }
 
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
