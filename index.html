@@ -421,6 +421,19 @@ body {
   font-family: var(--serif); font-size: 2.3rem; line-height: 1; color: var(--side);
   margin: .15rem 0 .3rem;
 }
+.jar-count {
+  font-family: var(--sans); font-size: .68rem; letter-spacing: .06em;
+  text-transform: uppercase; color: var(--muted); margin: -.15rem 0 .55rem;
+}
+.petals-btn {
+  align-self: center; margin-top: -.35rem; padding: .2rem .6rem;
+  font-family: var(--sans); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); background: transparent; border: 1px dashed var(--line);
+  border-radius: 999px; cursor: pointer;
+  transition: color .2s ease, border-color .2s ease, background .2s ease;
+}
+.petals-btn:hover { color: var(--side); border-color: var(--side); background: var(--file-hover); }
+.petals-btn[disabled] { opacity: .45; cursor: not-allowed; }
 .jar-in {
   width: 100%; font-family: var(--sans); font-size: .85rem; background: transparent;
   border: none; border-bottom: 1px solid var(--line); padding: .3rem 0; margin-bottom: .7rem;
@@ -502,6 +515,16 @@ button.pill:active { transform: scale(.96); box-shadow: 0 0 18px rgba(200, 125, 
   box-shadow: 0 8px 20px rgba(200,125,135,.14), 0 18px 36px rgba(120,80,90,.09);
 }
 @keyframes card-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+/* inline edit state */
+.card.editing {
+  border-color: var(--side);
+  box-shadow: 0 0 0 1px var(--side), 0 8px 22px rgba(200,125,135,.16);
+  background: var(--paper);
+}
+.card.editing .post-head { margin-bottom: .9rem; }
+.card.editing textarea { min-height: 90px; margin-top: .3rem; }
+.card.editing .row { justify-content: flex-end; margin-top: .8rem; }
 
 /* blog-style header: title over date / author line */
 .card h3 {
@@ -761,6 +784,7 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
       </div>
       <div class="side-box">
         <h3>Słoik dobrych chwil</h3>
+        <div class="jar-count" id="jar-count"></div>
         <input class="jar-in" id="jar-in" placeholder="Dobra rzecz z dziś...">
         <div class="row" style="justify-content:center">
           <button class="pill" id="jar-add" type="button">Wrzuć</button>
@@ -768,6 +792,7 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
         </div>
         <div class="jar-out" id="jar-out"></div>
       </div>
+      <button class="petals-btn" id="petals-btn" type="button" aria-pressed="false">✿ płatki: wył.</button>
     </aside>
   </div>
 </div>
@@ -813,6 +838,7 @@ let garden = load("garden-v1", []);
 let visionItems = load("vision-v2", []);
 let recipeItems = load("recipes-v1", []);
 let view = "garden";
+let editingId = null;   // id of the item currently being edited (per current view)
 
 function setStatus(msg) {
   const s = $("#status"); if (!s) return;
@@ -855,6 +881,34 @@ function renderGarden(m) {
   const list = h("section");
   if (!garden.length) list.append(h("p", { cls: "empty" }, "Jeszcze pusto. Zacznij od czegokolwiek."));
   garden.slice().sort((a, b) => b.ts - a.ts).forEach(e => {
+    if (editingId === e.id) {
+      const et = h("input", { cls: "line", type: "text", placeholder: "Tytuł (opcjonalnie)", "aria-label": "Tytuł wpisu" });
+      et.value = e.title || "";
+      const eb = h("textarea", { placeholder: "Pisz, co chcesz...", "aria-label": "Treść wpisu" });
+      eb.value = e.body;
+      const saveBtn = h("button", { cls: "pill", type: "button", on: { click: () => {
+        const t = eb.value.trim();
+        if (!t) { setStatus("Wpis nie może być pusty"); return; }
+        e.title = et.value.trim();
+        e.body = t;
+        store("garden-v1", garden);
+        editingId = null;
+        render();
+        setStatus("Zapisano zmiany ✓");
+      } } }, "Zapisz");
+      const cancelBtn = h("button", { cls: "pill", type: "button", on: { click: () => { editingId = null; render(); } } }, "Anuluj");
+      list.append(h("article", { cls: "card editing" },
+        h("div", { cls: "post-head" },
+          h("div", { cls: "avatar" }, "B"),
+          h("span", { cls: "post-author" }, "My Blooming Garden"),
+          h("span", { cls: "meta" }, fmtDate(e.ts))
+        ),
+        et,
+        eb,
+        h("div", { cls: "row" }, cancelBtn, saveBtn)
+      ));
+      return;
+    }
     list.append(h("article", { cls: "card" },
       e.title ? h("h3", {}, e.title) : null,
       h("div", { cls: "post-head" },
@@ -863,9 +917,12 @@ function renderGarden(m) {
         h("span", { cls: "meta" }, fmtDate(e.ts))
       ),
       h("p", {}, e.body),
-      h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
-        garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); render();
-      }))
+      h("div", { cls: "card-actions" },
+        h("button", { cls: "pill", type: "button", on: { click: () => { editingId = e.id; render(); } } }, "Edytuj"),
+        confirmBtn("Usuń", () => {
+          garden = garden.filter(x => x.id !== e.id); store("garden-v1", garden); render();
+        })
+      )
     ));
   });
   m.append(list);
@@ -908,6 +965,27 @@ function renderVision(m) {
   }
   const board = h("section", { cls: "board" });
   visionItems.slice().sort((a, b) => b.ts - a.ts).forEach(it => {
+    if (editingId === it.id) {
+      const eb = h("textarea", { placeholder: "Dopisz, co chcesz, co czujesz...", "aria-label": "Notatka do tablicy wizji" });
+      eb.value = it.text || "";
+      const card = h("article", { cls: "card editing" },
+        h("div", { cls: "post-head" },
+          h("div", { cls: "avatar" }, "V"),
+          h("span", { cls: "post-author" }, "Vision 2027"),
+          h("span", { cls: "meta" }, fmtDate(it.ts))
+        )
+      );
+      card.append(eb);
+      card.append(h("div", { cls: "row" },
+        h("button", { cls: "pill", type: "button", on: { click: () => { editingId = null; render(); } } }, "Anuluj"),
+        h("button", { cls: "pill", type: "button", on: { click: () => {
+          it.text = eb.value.trim();
+          store("vision-v2", visionItems); editingId = null; render(); setStatus("Zapisano zmiany ✓");
+        } } }, "Zapisz")
+      ));
+      board.append(card);
+      return;
+    }
     const card = h("article", { cls: "card" },
       h("div", { cls: "post-head" },
         h("div", { cls: "avatar" }, "V"),
@@ -921,9 +999,12 @@ function renderVision(m) {
       card.append(grid);
     }
     if (it.text) card.append(h("p", {}, it.text));
-    card.append(h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
-      visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); render();
-    })));
+    card.append(h("div", { cls: "card-actions" },
+      h("button", { cls: "pill", type: "button", on: { click: () => { editingId = it.id; render(); } } }, "Edytuj"),
+      confirmBtn("Usuń", () => {
+        visionItems = visionItems.filter(x => x.id !== it.id); store("vision-v2", visionItems); render();
+      })
+    ));
     board.append(card);
   });
   m.append(board);
@@ -952,6 +1033,32 @@ function renderRecipes(m) {
   }
   const list = h("section");
   recipeItems.slice().sort((a, b) => b.ts - a.ts).forEach(r => {
+    if (editingId === r.id) {
+      const en = h("input", { cls: "line", type: "text", placeholder: "Nazwa przepisu", "aria-label": "Nazwa przepisu" });
+      en.value = r.name;
+      const eg = h("input", { cls: "line", type: "text", placeholder: "Kategorie", "aria-label": "Kategorie przepisu" });
+      eg.value = r.tags || "";
+      const eb = h("textarea", { placeholder: "Składniki i kroki...", "aria-label": "Treść przepisu" });
+      eb.value = r.body;
+      list.append(h("article", { cls: "card editing" },
+        h("div", { cls: "post-head" },
+          h("div", { cls: "avatar" }, "P"),
+          h("span", { cls: "post-author" }, "Przepisy"),
+          h("span", { cls: "meta" }, fmtDate(r.ts))
+        ),
+        en, eg, eb,
+        h("div", { cls: "row" },
+          h("button", { cls: "pill", type: "button", on: { click: () => { editingId = null; render(); } } }, "Anuluj"),
+          h("button", { cls: "pill", type: "button", on: { click: () => {
+            const n = en.value.trim(), b = eb.value.trim();
+            if (!n || !b) { setStatus("Podaj nazwę i treść przepisu"); return; }
+            r.name = n; r.tags = eg.value.trim(); r.body = b;
+            store("recipes-v1", recipeItems); editingId = null; render(); setStatus("Zapisano zmiany ✓");
+          } } }, "Zapisz")
+        )
+      ));
+      return;
+    }
     list.append(h("article", { cls: "card" },
       h("h3", {}, r.name),
       h("div", { cls: "post-head" },
@@ -960,16 +1067,19 @@ function renderRecipes(m) {
         h("span", { cls: "meta" }, fmtDate(r.ts))
       ),
       h("p", {}, r.body),
-      h("div", { cls: "card-actions" }, confirmBtn("Usuń", () => {
-        recipeItems = recipeItems.filter(x => x.id !== r.id); store("recipes-v1", recipeItems); render();
-      }))
+      h("div", { cls: "card-actions" },
+        h("button", { cls: "pill", type: "button", on: { click: () => { editingId = r.id; render(); } } }, "Edytuj"),
+        confirmBtn("Usuń", () => {
+          recipeItems = recipeItems.filter(x => x.id !== r.id); store("recipes-v1", recipeItems); render();
+        })
+      )
     ));
   });
   m.append(list);
 }
 
 document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => {
-  view = b.dataset.view; render();
+  view = b.dataset.view; editingId = null; render();
 }));
 
 // Kwiat przy kliknięciu
@@ -996,19 +1106,74 @@ document.addEventListener("click", e => {
 
 // Słoik dobrych chwil
 const jar = load("garden-jar-v1", []);
+let lastPick = load("garden-jar-last", null);
+
+function jarCountText(n) {
+  if (n === 0) return "słoik jest pusty";
+  if (n === 1) return "1 dobra chwila w słoiku";
+  const m = n % 10, m100 = n % 100;
+  if (m >= 2 && m <= 4 && (m100 < 12 || m100 > 14)) return n + " dobre chwile w słoiku";
+  return n + " dobrych chwil w słoiku";
+}
 function jarOut(msg, isNew) {
   const o = $("#jar-out"); o.textContent = msg; o.classList.remove("new");
   if (isNew) { void o.offsetWidth; o.classList.add("new"); }
 }
+function jarRenderCount() {
+  const c = $("#jar-count");
+  if (c) c.textContent = jarCountText(jar.length);
+}
+function jarShowLast() {
+  if (lastPick) jarOut("ostatnio: „" + lastPick + "”", false);
+}
 $("#jar-add").addEventListener("click", () => {
   const inp = $("#jar-in"), v = inp.value.trim(); if (!v) return;
   jar.push(v); store("garden-jar-v1", jar);
-  inp.value = ""; jarOut("Wrzucono do słoika (" + jar.length + ")", true);
+  inp.value = ""; jarRenderCount(); jarOut("Wrzucono do słoika (" + jar.length + ")", true);
 });
 $("#jar-pick").addEventListener("click", () => {
-  jarOut(jar.length ? "„" + jar[Math.floor(Math.random() * jar.length)] + "”" : "Słoik jest jeszcze pusty.", true);
+  if (!jar.length) { jarOut("Słoik jest jeszcze pusty.", true); return; }
+  lastPick = jar[Math.floor(Math.random() * jar.length)];
+  store("garden-jar-last", lastPick);
+  jarOut("„" + lastPick + "”", true);
 });
 $("#jar-in").addEventListener("keydown", e => { if (e.key === "Enter") $("#jar-add").click(); });
+jarRenderCount();
+jarShowLast();
+
+// Płatki: przełącznik + szanowanie prefers-reduced-motion
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+let petalsOn = load("garden-petals", false);
+if (reduceMotion) petalsOn = false;
+
+function renderPetals() {
+  document.querySelectorAll(".bg-petal").forEach(e => e.remove());
+  if (!petalsOn) return;
+  for (let i = 0; i < 10; i++) {
+    const p = document.createElement("span");
+    p.className = "bg-petal";
+    p.style.left = Math.random() * 100 + "vw";
+    p.style.animationDuration = (12 + Math.random() * 10) + "s";
+    p.style.animationDelay = (-Math.random() * 15) + "s";
+    document.body.appendChild(p);
+  }
+}
+function applyPetalsBtn() {
+  const b = $("#petals-btn");
+  if (!b) return;
+  b.textContent = petalsOn ? "✿ płatki: wł." : "✿ płatki: wył.";
+  b.setAttribute("aria-pressed", petalsOn ? "true" : "false");
+  b.disabled = reduceMotion;
+  if (reduceMotion) b.title = "Wyłączone przez ustawienie systemu (ograniczony ruch)";
+}
+$("#petals-btn").addEventListener("click", () => {
+  if (reduceMotion) return;
+  petalsOn = !petalsOn;
+  store("garden-petals", petalsOn);
+  renderPetals(); applyPetalsBtn();
+});
+renderPetals();
+applyPetalsBtn();
 
 // Motyw
 const tBtn = $("#theme-btn");
@@ -1023,18 +1188,6 @@ tBtn.addEventListener("click", () => {
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
   store("garden-theme", document.documentElement.getAttribute("data-theme"));
 });
-
-// Spadające płatki
-if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-  for (let i = 0; i < 10; i++) {
-    const p = document.createElement("span");
-    p.className = "bg-petal";
-    p.style.left = Math.random() * 100 + "vw";
-    p.style.animationDuration = (12 + Math.random() * 10) + "s";
-    p.style.animationDelay = (-Math.random() * 15) + "s";
-    document.body.appendChild(p);
-  }
-}
 
 render();
 </script>
