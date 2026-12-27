@@ -197,6 +197,10 @@ body {
 .side-box .hint { font-family: var(--sans); font-size: .78rem; color: var(--muted); line-height: 1.55; }
 .side-box.gif-box { padding: .45rem; }
 .side-box.gif-box img { width: 100%; height: auto; border-radius: 12px; display: block; object-fit: cover; }
+.side-box.gif-box .gif-caption {
+  font-family: var(--serif); font-style: italic; font-size: .85rem;
+  color: var(--muted); margin: .35rem 0 .15rem; letter-spacing: .02em;
+}
 .count-num {
   font-family: var(--serif); font-size: 2.3rem; line-height: 1; color: var(--side);
   margin: .15rem 0 .3rem;
@@ -496,6 +500,11 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
     <aside class="col-right">
       <div class="side-box gif-box">
         <img src="gif.gif" alt="Piwonia" loading="lazy">
+        <p class="gif-caption">piwonia</p>
+      </div>
+      <div class="side-box gif-box">
+        <img src="lily.gif" alt="Lilia" loading="lazy">
+        <p class="gif-caption">lilia</p>
       </div>
       <div class="side-box">
         <h3>Odliczanie</h3>
