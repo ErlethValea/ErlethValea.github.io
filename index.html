@@ -70,247 +70,6 @@ body {
 }
 .skip:focus { left: .8rem; }
 
-/* ---------- edge ornaments (wide screens) ---------- */
-.edge {
-  position: fixed; top: 0; bottom: 0; width: 240px; z-index: 0;
-  pointer-events: none; overflow: hidden;
-}
-.edge.left { left: 0; }
-.edge.right { right: 0; }
-/* warm, slightly darker paper band behind the ornaments, fading into the page */
-.edge::after {
-  content: ""; position: absolute; inset: 0; z-index: -1;
-}
-.edge.left::after { background: linear-gradient(90deg, rgba(180, 120, 100, .22), rgba(180, 120, 100, .10) 55%, transparent); }
-.edge.right::after { background: linear-gradient(270deg, rgba(180, 120, 100, .22), rgba(180, 120, 100, .10) 55%, transparent); }
-.edge::before {
-  content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
-  background: linear-gradient(180deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
-  opacity: .55;
-}
-.edge.left::before { right: 0; }
-.edge.right::before { left: 0; }
-.edge > * { position: absolute; }
-
-/* --- shared scrap bits --- */
-.edge .card-paper {
-  background: var(--paper); border: 1px solid var(--line); border-radius: 8px;
-  box-shadow: 2px 3px 8px rgba(120, 80, 90, .12);
-  padding: .7rem .8rem; font-size: .68rem; line-height: 1.45; color: var(--ink);
-}
-.edge .card-paper::after {
-  content: ""; position: absolute; inset: 5px; border: 1px dashed var(--line);
-  border-radius: 4px; opacity: .55; pointer-events: none;
-}
-.edge .tiny-cap {
-  display: block; font-family: var(--serif); font-style: italic; font-size: .82rem;
-  color: var(--muted); letter-spacing: .01em;
-}
-.edge .label-xs {
-  display: block; font-family: var(--sans); font-size: .5rem; letter-spacing: .22em;
-  text-transform: uppercase; color: var(--side); margin-bottom: .25rem;
-}
-.edge .tape {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 40%),
-    repeating-linear-gradient(90deg, rgba(240,196,203,.85) 0 7px, rgba(240,196,203,.55) 7px 14px);
-  box-shadow: 0 1px 3px rgba(120,80,90,.14);
-  border-left: 1px solid rgba(200,125,135,.2); border-right: 1px solid rgba(200,125,135,.2);
-}
-.edge .tape.green {
-  background:
-    linear-gradient(180deg, rgba(255,255,255,.3), rgba(255,255,255,0) 40%),
-    repeating-linear-gradient(90deg, rgba(107,117,86,.5) 0 6px, rgba(107,117,86,.25) 6px 12px);
-  opacity: .8;
-}
-.edge .pin {
-  width: 12px; height: 12px; border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #fff8, #C87D87 60%);
-  box-shadow: 0 2px 3px rgba(0,0,0,.2);
-}
-.edge .star { color: var(--side); font-size: .7rem; line-height: 1; opacity: .75; }
-.edge .star.big { font-size: 1rem; opacity: .55; }
-.edge .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--line); opacity: .9; }
-.edge .dash { height: 1px; background: repeating-linear-gradient(90deg, var(--line) 0 4px, transparent 4px 8px); opacity: .8; }
-.edge .scribble {
-  font-family: var(--serif); font-style: italic; font-size: .78rem; color: var(--muted);
-  line-height: 1.3; letter-spacing: .01em;
-}
-.edge .moon { font-size: 1.1rem; color: var(--side); opacity: .55; }
-.edge .flower-glyph { font-size: 1rem; color: var(--side); opacity: .6; }
-.edge .frame-photo {
-  background: #fff; border: 1px solid var(--line); border-radius: 3px;
-  box-shadow: 2px 4px 10px rgba(120,80,90,.16); padding: 4px 4px 14px;
-}
-.edge .frame-photo img { display: block; width: 100%; height: auto; border-radius: 2px; }
-
-/* --- left margin composition --- */
-.edge.left { padding: 0; }
-.L-note {
-  top: 4%; right: 14%; width: 168px; transform: rotate(-2.2deg); padding: .85rem .9rem 1.1rem;
-}
-.L-note .tiny-cap { font-size: .9rem; color: var(--ink); margin-bottom: .3rem; }
-.L-note .script { display: block; font-family: var(--serif); font-size: .82rem; line-height: 1.35; color: var(--muted); }
-.L-note .tape { position: absolute; top: -12px; left: 26%; width: 74px; height: 22px; transform: rotate(3deg); }
-.L-note .pin { position: absolute; top: -6px; right: 18px; }
-
-.L-tag {
-  top: 23%; right: 22%; width: 82px; height: 26px; transform: rotate(3.4deg);
-  background: var(--paper); border: 1px solid var(--line); border-radius: 3px;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--sans); font-size: .52rem; letter-spacing: .3em; text-transform: uppercase;
-  color: var(--side); box-shadow: 2px 3px 6px rgba(120,80,90,.12);
-}
-
-.L-polaroid {
-  top: 31%; left: 6%; width: 86px; transform: rotate(-4deg);
-  display: block; background: #fff; border: 1px solid var(--line);
-  border-radius: 3px; box-shadow: 2px 4px 10px rgba(120,80,90,.16);
-  padding: 4px 4px 14px;
-}
-.L-polaroid .pimg {
-  display: block; height: 62px; border-radius: 2px;
-  background:
-    radial-gradient(circle at 50% 42%, #F0C4CB 0 16px, transparent 17px),
-    radial-gradient(circle at 50% 58%, #C87D87 0 12px, transparent 13px),
-    linear-gradient(180deg, #FBEAD6, #F3D9C0);
-}
-.L-polaroid .tiny-cap { display: block; text-align: center; font-size: .56rem; margin-top: 5px; color: var(--muted); }
-
-.L-tape-plain { top: 29.5%; left: 13%; width: 60px; height: 18px; transform: rotate(-9deg); }
-.L-paper-lines {
-  top: 44%; right: 8%; width: 152px; transform: rotate(-1.4deg); padding: 1rem .95rem 1.15rem;
-}
-.L-paper-lines .rule {
-  display: block; height: 1px; background: var(--line); opacity: .5; margin: .34rem 0;
-}
-.L-paper-lines .rule.short { width: 62%; }
-.L-paper-lines .scribble { display: block; font-size: .8rem; margin-top: .55rem; }
-.L-paper-lines .clip {
-  position: absolute; top: -10px; right: 14px; width: 14px; height: 22px;
-  border-left: 3px solid var(--side); border-right: 3px solid var(--side);
-  border-radius: 0 0 8px 8px; opacity: .55;
-}
-.L-postcard {
-  top: 58%; left: 5%; width: 176px; transform: rotate(-2deg);
-  padding: .6rem .6rem .55rem;
-}
-.L-postcard .pic {
-  height: 86px; border-radius: 4px;
-  background:
-    radial-gradient(circle at 30% 75%, rgba(255,255,255,.5) 0 22px, transparent 23px),
-    linear-gradient(180deg, #E5BCA9 0 38%, #F0C4CB 38% 68%, #C87D87 68%);
-  margin-bottom: .4rem;
-}
-.L-postcard .tiny-cap { text-align: center; font-size: .62rem; }
-.L-postcard .tape { position: absolute; top: -11px; left: 30%; width: 68px; height: 20px; transform: rotate(-3deg); }
-
-.L-sticker {
-  top: 80%; right: 22%; width: 74px; height: 74px; border-radius: 50%;
-  background: var(--paper); border: 1px solid var(--line);
-  box-shadow: 2px 4px 9px rgba(120,80,90,.14);
-  display: flex; flex-direction: column; align-items: center; justify-content: center;
-  transform: rotate(-7deg);
-}
-.L-sticker::before {
-  content: ""; position: absolute; inset: 6px; border-radius: 50%;
-  border: 1px dashed var(--line); opacity: .7;
-}
-.L-sticker .big { font-family: var(--serif); font-style: italic; font-size: .95rem; color: var(--side); line-height: 1; }
-.L-sticker .sub { font-family: var(--sans); font-size: .44rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-top: 3px; }
-
-.L-arrow { top: 76%; left: 30%; width: 46px; height: 24px; transform: rotate(12deg); opacity: .7; }
-
-/* --- right margin composition --- */
-.R-diary {
-  top: 5%; left: 13%; width: 168px; transform: rotate(2deg); padding: .85rem .9rem 1rem;
-}
-.R-diary .tiny-cap { font-size: .86rem; color: var(--ink); margin-bottom: .3rem; }
-.R-diary .meta-line { font-family: var(--sans); font-size: .46rem; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); }
-.R-diary .rule { height: 1px; background: var(--line); opacity: .55; margin: .5rem 0 .4rem; }
-.R-diary .scribble { display: block; font-size: .76rem; }
-.R-diary .tape { position: absolute; top: -12px; left: 34%; width: 62px; height: 22px; transform: rotate(-4deg); }
-
-.R-sticker-moon {
-  top: 25%; left: 28%; transform: rotate(6deg); width: 68px; height: 68px;
-  border-radius: 50%; background: var(--paper); border: 1px solid var(--line);
-  box-shadow: 2px 4px 9px rgba(120,80,90,.13);
-  display: flex; align-items: center; justify-content: center;
-  font-size: 1.5rem; color: var(--side);
-}
-.R-sticker-moon::before {
-  content: ""; position: absolute; inset: 5px; border-radius: 50%;
-  border: 1px dashed var(--line); opacity: .65;
-}
-
-.R-lily {
-  top: 31%; right: 12%; width: 124px;
-}
-.R-lily .frame-photo { transform: rotate(-3deg); width: 124px; }
-.R-lily .tiny-cap { display: block; text-align: center; font-size: .56rem; margin-top: 4px; }
-
-.R-tape-stack { top: 34%; left: 4%; width: 54px; height: 15px; transform: rotate(6deg); }
-.R-tape-stack.two { top: 36.6%; left: 6%; transform: rotate(-3deg); width: 48px; }
-.R-tape-stack.three { top: 39.2%; left: 4%; transform: rotate(9deg); width: 42px; }
-
-.R-recipe {
-  top: 59%; left: 10%; width: 162px; transform: rotate(-1.2deg); padding: .8rem .85rem 1rem;
-}
-.R-recipe .tiny-cap { font-size: .84rem; color: var(--ink); }
-.R-recipe .rule { height: 1px; background: var(--line); opacity: .5; margin: .4rem 0; }
-.R-recipe .row-line { display: flex; justify-content: space-between; font-family: var(--sans); font-size: .5rem; letter-spacing: .06em; color: var(--muted); padding: .12rem 0; }
-.R-recipe .row-line b { font-weight: 400; color: var(--ink); }
-.R-recipe .tape { position: absolute; bottom: -10px; right: 22%; width: 58px; height: 19px; transform: rotate(2deg); }
-
-.R-note-small {
-  top: 78%; left: 18%; width: 140px; transform: rotate(3deg); padding: .65rem .8rem;
-}
-.R-note-small .scribble { display: block; font-size: .74rem; }
-.R-note-small .pin { position: absolute; top: -6px; left: 50%; margin-left: -6px; }
-
-.R-flowers-row { top: 89%; left: 24%; display: flex; gap: 6px; color: var(--side); font-size: .8rem; opacity: .55; }
-.R-stamp {
-  top: 93%; left: 42%; width: 56px; height: 56px; border-radius: 50%;
-  border: 2px dashed var(--side); opacity: .5;
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--serif); font-style: italic; font-size: .62rem; color: var(--side);
-  transform: rotate(-12deg); text-align: center; line-height: 1.15;
-}
-
-/* --- shared layout: hide on narrow screens --- */
-@media (max-width: 1560px) { .edge { display: none; } }
-:root[data-theme="dark"] .edge.left::after { background: linear-gradient(90deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
-:root[data-theme="dark"] .edge.right::after { background: linear-gradient(270deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
-:root[data-theme="dark"] .edge .card-paper,
-:root[data-theme="dark"] .edge .L-tag,
-:root[data-theme="dark"] .edge .L-sticker,
-:root[data-theme="dark"] .edge .R-sticker-moon {
-  background: rgba(45, 57, 54, .92);
-}
-:root[data-theme="dark"] .edge .L-polaroid,
-:root[data-theme="dark"] .edge .frame-photo { background: #2d3936; border-color: var(--line); }
-:root[data-theme="dark"] .edge .tape { filter: brightness(.62) saturate(.8); }
-:root[data-theme="dark"] .edge .scribble,
-:root[data-theme="dark"] .edge .tiny-cap { color: #B9C7C2; }
-:root[data-theme="dark"] .edge .label-xs { color: var(--side); }
-:root[data-theme="dark"] .edge .card-paper,
-:root[data-theme="dark"] .edge .L-tag { box-shadow: 2px 3px 10px rgba(0,0,0,.35); }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .edge.left::after { background: linear-gradient(90deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
-  :root:not([data-theme="light"]) .edge.right::after { background: linear-gradient(270deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
-  :root:not([data-theme="light"]) .edge .card-paper,
-  :root:not([data-theme="light"]) .edge .L-tag,
-  :root:not([data-theme="light"]) .edge .L-sticker,
-  :root:not([data-theme="light"]) .edge .R-sticker-moon { background: rgba(45, 57, 54, .92); }
-  :root:not([data-theme="light"]) .edge .L-polaroid,
-  :root:not([data-theme="light"]) .edge .frame-photo { background: #2d3936; border-color: var(--line); }
-  :root:not([data-theme="light"]) .edge .tape { filter: brightness(.62) saturate(.8); }
-  :root:not([data-theme="light"]) .edge .scribble,
-  :root:not([data-theme="light"]) .edge .tiny-cap { color: #B9C7C2; }
-  :root:not([data-theme="light"]) .edge .card-paper,
-  :root:not([data-theme="light"]) .edge .L-tag { box-shadow: 2px 3px 10px rgba(0,0,0,.35); }
-}
-
 /* ---------- page frame ---------- */
 .shell { max-width: 1120px; margin: 0 auto; padding: 1.6rem 1.5rem 3.5rem; position: relative; z-index: 1; }
 
@@ -358,39 +117,10 @@ body {
 
 /* ---------- three columns ---------- */
 .columns {
-  display: grid; grid-template-columns: 200px minmax(0, 1fr) 200px;
+  display: grid; grid-template-columns: minmax(0, 1fr) 200px;
   gap: 2.4rem; align-items: start; margin-top: 2.2rem;
 }
-.col-left, .col-right { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
-
-/* left column: letter tiles */
-.tiles { display: flex; justify-content: center; gap: .45rem; }
-.tile {
-  width: 46px; height: 46px; border-radius: 10px; display: flex; align-items: center;
-  justify-content: center; font-family: var(--serif); font-weight: 500; font-size: 1.4rem;
-  background: var(--paper); border: 1px solid var(--line); color: var(--ink);
-  box-shadow: 0 2px 8px var(--shade); transform: rotate(-2deg);
-}
-.tile:nth-child(2) { transform: rotate(1.5deg) translateY(-3px); }
-.tile:nth-child(3) { transform: rotate(-1deg); }
-.tile-rule { height: 1px; background: var(--line); margin: .2rem 0; }
-.feedrow {
-  display: flex; justify-content: center; align-items: center; gap: .5rem;
-  font-family: var(--sans); font-size: .68rem; letter-spacing: .2em; text-transform: uppercase;
-  color: var(--muted);
-}
-.feedrow span { color: var(--line); }
-
-/* section headers in sidebars */
-.side-title {
-  font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.25rem;
-  line-height: 1.2; color: var(--ink); margin: 0;
-  padding-bottom: .45rem; border-bottom: 1px dashed rgba(200, 125, 135, .4);
-}
-.side-note {
-  font-family: var(--sans); font-size: .78rem; font-weight: 300; line-height: 1.65;
-  color: var(--muted); margin: .8rem 0 0;
-}
+.col-right { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
 
 /* right column cards */
 .side-box {
@@ -612,7 +342,6 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
 @media (max-width: 1024px) {
   .shell { padding: 1.2rem 1.2rem 3rem; }
   .columns { grid-template-columns: minmax(0, 1fr) 210px; gap: 1.8rem; }
-  .col-left { display: none; }
 }
 @media (max-width: 720px) {
   .shell { padding: 1rem .95rem 2.6rem; }
@@ -640,114 +369,6 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
 <body>
 <a class="skip" href="#view">Przejdź do treści</a>
 
-<div class="edge left" aria-hidden="true">
-  <div class="card-paper L-note">
-    <span class="tape"></span>
-    <span class="pin"></span>
-    <span class="label-xs">dziennik</span>
-    <span class="tiny-cap">witaj w ogrodzie</span>
-    <span class="script">mała rzecz każdy dzień —<br>trochę papieru i cierpliwości</span>
-  </div>
-
-  <div class="L-tag">dziś · pisz</div>
-
-  <div class="L-polaroid">
-    <span class="pimg"></span>
-    <span class="tiny-cap">mocno, delikatnie</span>
-  </div>
-  <span class="tape L-tape-plain"></span>
-
-  <div class="card-paper L-paper-lines">
-    <span class="clip"></span>
-    <span class="label-xs">notatka</span>
-    <span class="rule"></span><span class="rule"></span>
-    <span class="rule short"></span>
-    <span class="scribble">pisać codziennie,<br>choćby jedno zdanie</span>
-  </div>
-
-  <div class="card-paper L-postcard">
-    <span class="tape"></span>
-    <span class="pic"></span>
-    <span class="tiny-cap">„z czym łatwiej Ci żyć?”</span>
-  </div>
-
-  <svg class="L-arrow" viewBox="0 0 46 24" xmlns="http://www.w3.org/2000/svg">
-    <path d="M44 4 C30 6 18 10 6 20" fill="none" stroke="#6B7556" stroke-width="1.6" stroke-linecap="round"/>
-    <path d="M6 20 L8 12 M6 20 L14 18" fill="none" stroke="#6B7556" stroke-width="1.6" stroke-linecap="round"/>
-  </svg>
-
-  <div class="L-sticker">
-    <span class="big">sól</span>
-    <span class="sub">pieprz</span>
-  </div>
-
-  <span class="star big" style="top:13%; left:6%">✦</span>
-  <span class="star" style="top:40%; right:6%">✧</span>
-  <span class="star" style="top:58%; left:4%">✦</span>
-  <span class="star big" style="top:77%; right:4%">☾</span>
-  <span class="star" style="top:94%; left:8%">✧</span>
-  <span class="dot" style="top:20%; right:32%"></span>
-  <span class="dot" style="top:50%; right:14%"></span>
-  <span class="dot" style="top:90%; right:28%"></span>
-  <span class="flower-glyph" style="top:38%; right:3%">✿</span>
-  <span class="flower-glyph" style="top:97%; right:20%">❀</span>
-</div>
-
-<div class="edge right" aria-hidden="true">
-  <div class="card-paper R-diary">
-    <span class="tape green"></span>
-    <span class="label-xs">vision 2027</span>
-    <span class="tiny-cap">mała mapa marzeń</span>
-    <span class="rule"></span>
-    <span class="scribble">codziennie coś, co mnie<br>przybliża — choć trochę</span>
-  </div>
-
-  <div class="R-sticker-moon">☾</div>
-
-  <div class="R-lily">
-    <div class="frame-photo"><img src="lily.gif" alt="" loading="lazy"></div>
-    <span class="tiny-cap">lilia</span>
-  </div>
-
-  <span class="tape R-tape-stack"></span>
-  <span class="tape green R-tape-stack two"></span>
-  <span class="tape R-tape-stack three"></span>
-
-  <div class="card-paper R-recipe">
-    <span class="label-xs">przepis</span>
-    <span class="tiny-cap">na spokojny dzień</span>
-    <span class="rule"></span>
-    <span class="row-line"><b>herbata</b><span>1 kubek</span></span>
-    <span class="row-line"><b>światło</b><span>rano</span></span>
-    <span class="row-line"><b>kwiat</b><span>na stole</span></span>
-    <span class="row-line"><b>cisza</b><span>do woli</span></span>
-    <span class="tape"></span>
-  </div>
-
-  <div class="card-paper R-note-small">
-    <span class="pin"></span>
-    <span class="scribble">dzisiejszy mały cel:<br>jedno dobre zdanie</span>
-  </div>
-
-  <div class="R-flowers-row">
-    <span>✿</span><span>❀</span><span>✿</span>
-  </div>
-  <div class="R-stamp">samo<br>dobro</div>
-
-  <span class="star big" style="top:21%; left:8%">✦</span>
-  <span class="star" style="top:30%; right:5%">✧</span>
-  <span class="star" style="top:48%; left:6%">✦</span>
-  <span class="star big" style="top:62%; right:6%">☾</span>
-  <span class="star" style="top:80%; left:6%">✧</span>
-  <span class="star" style="top:95%; right:8%">✦</span>
-  <span class="dot" style="top:14%; left:26%"></span>
-  <span class="dot" style="top:44%; right:30%"></span>
-  <span class="dot" style="top:70%; right:12%"></span>
-  <span class="flower-glyph" style="top:17%; right:24%">❀</span>
-  <span class="flower-glyph" style="top:89%; left:10%">✿</span>
-</div>
-
-
 <div class="shell">
   <header class="masthead">
     <h1 class="brand">My Blooming Garden<small>dziennik i wizje</small></h1>
@@ -759,17 +380,6 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
   </header>
 
   <div class="columns">
-    <aside class="col-left" aria-label="Zapis">
-      <div class="tiles" aria-hidden="true">
-        <span class="tile">M</span><span class="tile">B</span><span class="tile">G</span>
-      </div>
-      <div class="tile-rule"></div>
-      <div class="feedrow"><b>Dziś</b><span>—</span><b>Pisz</b><span>—</span><b>Wracaj</b></div>
-      <div class="tile-rule"></div>
-      <h3 class="side-title">Mój ogród</h3>
-      <p class="side-note">Każdy wpis zapisuje się w tej przeglądarce. Nic nie wysyłamy — to Twój prywatny dziennik.</p>
-    </aside>
-
     <main id="view"></main>
 
     <aside class="col-right">
@@ -792,7 +402,7 @@ footer { color: var(--muted); font-family: var(--sans); font-size: .75rem; margi
         </div>
         <div class="jar-out" id="jar-out"></div>
       </div>
-      <button class="petals-btn" id="petals-btn" type="button" aria-pressed="false">✿ płatki: wył.</button>
+      <button class="petals-btn" id="petals-btn" type="button" aria-pressed="false">✿ włącz płatki</button>
     </aside>
   </div>
 </div>
@@ -1161,7 +771,7 @@ function renderPetals() {
 function applyPetalsBtn() {
   const b = $("#petals-btn");
   if (!b) return;
-  b.textContent = petalsOn ? "✿ płatki: wł." : "✿ płatki: wył.";
+  b.textContent = petalsOn ? "✿ wyłącz płatki" : "✿ włącz płatki";
   b.setAttribute("aria-pressed", petalsOn ? "true" : "false");
   b.disabled = reduceMotion;
   if (reduceMotion) b.title = "Wyłączone przez ustawienie systemu (ograniczony ruch)";
