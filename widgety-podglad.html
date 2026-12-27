@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podgląd widgetów – My Blooming Garden</title>
+<link rel="stylesheet" href="css/widgety-podglad.css">
+</head>
+<body>
+<div class="wrap">
+  <h1>Podgląd widgetów do prawej kolumny</h1>
+  <p class="sub">Przetestuj każdy widget i wybierz, które wstawić na stronę główną</p>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1. Zegar i powitanie</h2>
+      <div class="clock-time" id="clock">--:--</div>
+      <div class="clock-greet" id="greet">...</div>
+    </section>
+
+    <section class="card">
+      <h2>2. Kalendarz</h2>
+      <div class="cal-head" id="cal-head"></div>
+      <div class="cal-grid" id="cal-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2>3. Postęp roku</h2>
+      <div id="year-label" style="font-size:.9rem"></div>
+      <div class="bar-bg"><div class="bar-fill" id="year-bar"></div></div>
+      <div id="year-left" style="font-size:.82rem; color:var(--muted)"></div>
+    </section>
+
+    <section class="card">
+      <h2>4. Czas dla siebie</h2>
+      <div class="timer-val" id="timer">15:00</div>
+      <div class="row">
+        <button class="pill" id="t-start" type="button">Start</button>
+        <button class="pill" id="t-reset" type="button">Reset</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>5. Małe kroki dziś</h2>
+      <div id="habits"></div>
+    </section>
+
+    <section class="card">
+      <h2>6. Myśl dnia</h2>
+      <div class="quote-txt" id="quote-txt"></div>
+      <button class="pill" id="quote-next" type="button">Inna myśl</button>
+    </section>
+
+    <section class="card">
+      <h2>7. Nastrój chwili</h2>
+      <div class="moods" id="moods"></div>
+    </section>
+
+    <section class="card">
+      <h2>8. Odliczanie</h2>
+      <div class="count-num" id="spring-days"></div>
+      <div style="font-size:.85rem; color:var(--muted)">dni do pierwszego dnia wiosny</div>
+    </section>
+
+    <section class="card">
+      <h2>9. 3 rzeczy na dziś</h2>
+      <div id="mini-todos"></div>
+    </section>
+
+    <section class="card">
+      <h2>10. Wirtualny kwiatek</h2>
+      <div class="plant-stage" id="plant-icon">🌱</div>
+      <div id="plant-info" style="font-size:.85rem; color:var(--muted); text-align:center; margin-bottom:.6rem"></div>
+      <div style="text-align:center"><button class="pill" id="water-btn" type="button">Podlej ✿</button></div>
+    </section>
+
+    <section class="card">
+      <h2>11. Chwila oddechu</h2>
+      <div class="breath-wrap">
+        <div class="breath-circle" id="breath-c">Spokój</div>
+        <button class="pill" id="breath-btn" type="button">Start</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>12. Słoik dobrych chwil</h2>
+      <input class="todo-in" id="jar-in" placeholder="Dobra rzecz z dziś..." style="margin-bottom:.6rem">
+      <div class="row">
+        <button class="pill" id="jar-add" type="button">Wrzuć</button>
+        <button class="pill" id="jar-pick" type="button">Wylosuj</button>
+      </div>
+      <div class="jar-out" id="jar-out"></div>
+    </section>
+  </div>
+</div>
+
+<script src="js/widgety-podglad.js"></script>
+</body>
+</html>
+

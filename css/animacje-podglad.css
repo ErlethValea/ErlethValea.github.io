@@ -1,0 +1,97 @@
+:root {
+  --bg: #fbf7f4; --side: #f5ece9; --paper: #ffffff; --ink: #4a3f44;
+  --muted: #a8979d; --accent: #e8c4c4; --line: #f0e4e4;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #2a2326; --side: #241d20; --paper: #352d31; --ink: #f3e9ec;
+    --muted: #9d8f95; --accent: #7d5f68; --line: #44383d;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: "Inter", system-ui, sans-serif; font-weight: 300; line-height: 1.6;
+  padding: 2.5rem 1.2rem 4rem;
+}
+.wrap { max-width: 680px; margin: 0 auto; }
+h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 400; font-size: 2rem; margin: 0; }
+.sub { color: var(--muted); font-style: italic; font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.05rem; margin: .2rem 0 2rem; }
+.card {
+  background: var(--paper); border-radius: 16px; padding: 1.4rem 1.5rem;
+  margin-bottom: 1.2rem; box-shadow: 0 4px 16px rgba(120,80,90,.05);
+}
+.card h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.3rem; margin: 0 0 .3rem; }
+.card p { margin: 0 0 1rem; color: var(--muted); font-size: .9rem; }
+.demo { display: flex; gap: .7rem; flex-wrap: wrap; align-items: center; }
+
+button.pill {
+  font: inherit; font-size: .85rem; color: var(--ink); background: none;
+  border: 1px solid var(--accent); border-radius: 999px; padding: .38rem 1.1rem; cursor: pointer;
+}
+
+/* 1. Soft Press */
+.anim-1 { transition: transform .18s ease, background-color .22s ease, box-shadow .22s ease; }
+.anim-1:hover { background: var(--accent); }
+.anim-1:active { transform: scale(0.93); }
+
+/* 2. Bloom Ripple */
+.anim-2 { position: relative; transition: transform .16s ease, background-color .2s ease, box-shadow .35s ease; }
+.anim-2:hover { background: var(--accent); }
+.anim-2:active { transform: scale(0.95); box-shadow: 0 0 0 8px rgba(232, 196, 196, 0.38); }
+
+/* 3. Velvet Fill */
+.anim-3 { position: relative; overflow: hidden; z-index: 1; transition: transform .15s ease; }
+.anim-3::before {
+  content: ""; position: absolute; inset: 0; background: var(--accent);
+  transform: scale(0); border-radius: 999px;
+  transition: transform .3s cubic-bezier(.2, .8, .2, 1); z-index: -1;
+}
+.anim-3:hover::before, .anim-3:active::before { transform: scale(1); }
+.anim-3:active { transform: scale(0.95); }
+
+/* 4. Petal Sparkle */
+.anim-4 { position: relative; transition: transform .15s ease, background-color .2s ease; }
+.anim-4:hover { background: var(--accent); }
+.anim-4:active { transform: scale(0.95); }
+.petal {
+  position: fixed; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--accent); pointer-events: none; z-index: 999;
+  animation: float-out .55s ease-out forwards;
+}
+@keyframes float-out {
+  0% { opacity: .95; transform: translate(0, 0) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(0.3); }
+}
+
+/* 5. Shimmer Sweep */
+.anim-5 { position: relative; overflow: hidden; transition: transform .15s ease; }
+.anim-5::after {
+  content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.55), transparent);
+  transform: skewX(-20deg); transition: left .45s ease;
+}
+.anim-5:hover::after, .anim-5:active::after { left: 140%; }
+.anim-5:active { transform: scale(0.96); }
+
+/* 6. Gentle Bounce */
+.anim-6 { transition: transform .25s cubic-bezier(.34, 1.56, .64, 1), background-color .2s ease; }
+.anim-6:hover { transform: translateY(-2px); background: var(--accent); }
+.anim-6:active { transform: translateY(1px) scale(0.96); }
+
+/* 7. Soft Glow */
+.anim-7 { transition: box-shadow .28s ease, transform .15s ease; }
+.anim-7:hover { box-shadow: 0 4px 14px rgba(200, 125, 135, 0.35); }
+.anim-7:active { transform: scale(0.96); box-shadow: 0 0 18px rgba(200, 125, 135, 0.65); }
+
+/* 8. Bloom Pop */
+.anim-8 { position: relative; transition: transform .15s ease; }
+.anim-8:active { transform: scale(0.95); }
+.bloom-pop {
+  position: fixed; pointer-events: none; z-index: 999; font-size: 14px; color: #C87D87;
+  animation: pop-up .65s ease-out forwards;
+}
+@keyframes pop-up {
+  0% { opacity: 1; transform: translate(-50%, 0) scale(0.7); }
+  100% { opacity: 0; transform: translate(-50%, -26px) scale(1.2); }
+}
