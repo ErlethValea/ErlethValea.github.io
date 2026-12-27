@@ -77,6 +77,12 @@ body {
 }
 .edge.left { left: 0; }
 .edge.right { right: 0; }
+/* warm, slightly darker paper band behind the ornaments, fading into the page */
+.edge::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+}
+.edge.left::after { background: linear-gradient(90deg, rgba(180, 120, 100, .22), rgba(180, 120, 100, .10) 55%, transparent); }
+.edge.right::after { background: linear-gradient(270deg, rgba(180, 120, 100, .22), rgba(180, 120, 100, .10) 55%, transparent); }
 .edge::before {
   content: ""; position: absolute; top: 0; bottom: 0; width: 1px;
   background: linear-gradient(180deg, transparent, var(--line) 12%, var(--line) 88%, transparent);
@@ -273,6 +279,8 @@ body {
 
 /* --- shared layout: hide on narrow screens --- */
 @media (max-width: 1560px) { .edge { display: none; } }
+:root[data-theme="dark"] .edge.left::after { background: linear-gradient(90deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
+:root[data-theme="dark"] .edge.right::after { background: linear-gradient(270deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
 :root[data-theme="dark"] .edge .card-paper,
 :root[data-theme="dark"] .edge .L-tag,
 :root[data-theme="dark"] .edge .L-sticker,
@@ -288,6 +296,8 @@ body {
 :root[data-theme="dark"] .edge .card-paper,
 :root[data-theme="dark"] .edge .L-tag { box-shadow: 2px 3px 10px rgba(0,0,0,.35); }
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .edge.left::after { background: linear-gradient(90deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
+  :root:not([data-theme="light"]) .edge.right::after { background: linear-gradient(270deg, rgba(0, 0, 0, .32), rgba(0, 0, 0, .14) 55%, transparent); }
   :root:not([data-theme="light"]) .edge .card-paper,
   :root:not([data-theme="light"]) .edge .L-tag,
   :root:not([data-theme="light"]) .edge .L-sticker,
